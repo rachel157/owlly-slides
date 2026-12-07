@@ -1,0 +1,232 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>Owlly · ScholarHub AI — Công nghệ sử dụng (2/2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F9FF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .slide {
+      width: 1920px;
+      height: 1080px;
+      padding: 28px;
+      background-color: #F8F9FF;
+      display: flex;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    /* Outer rounded container frame in academic slate-navy blue (#3F5B94) */
+    .navy-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background-color: #3F5B94;
+      border-radius: 24px;
+      padding: 48px 56px 56px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 24px 56px -18px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .frame-header {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 38px;
+      min-height: 64px;
+    }
+
+    .header-title {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+      text-align: center;
+    }
+
+    .top-right-meta {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .page-pill {
+      background-color: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+    }
+
+    .owlly-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.25);
+    }
+
+    .owlly-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    /* 2 Large Equal-Width Pure White Rounded Cards */
+    .cards-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 40px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .tech-card {
+      background-color: #FFFFFF;
+      border-radius: 20px;
+      padding: 28px 32px 36px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+    }
+
+    /* Top 60% Banner */
+    .card-banner {
+      width: 100%;
+      height: 60%;
+      border-radius: 14px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+    }
+
+    .card-banner.dark-bg {
+      background-color: #0A1328;
+      border-color: transparent;
+    }
+
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Bottom 40% Text Content */
+    .card-text-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 28px 24px 8px 24px;
+      gap: 18px;
+    }
+
+    .card-heading {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.22;
+      letter-spacing: -0.022em;
+      color: #0F172A;
+    }
+
+    .card-body {
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.56;
+      color: #334155;
+      max-width: 680px;
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <div class="navy-frame">
+      <!-- Top Centered Bold White Header -->
+      <header class="frame-header">
+        <h1 class="header-title">Công nghệ sử dụng</h1>
+
+        <div class="top-right-meta">
+          <span class="page-pill">2 / 2</span>
+          <div class="owlly-badge" title="Owlly · ScholarHub AI">
+            <img src="../images/owl-avatar.png" alt="Owlly Avatar">
+          </div>
+        </div>
+      </header>
+
+      <!-- 2 Large Equal-Width Pure White Rounded Cards -->
+      <section class="cards-row">
+        <!-- Left White Card: AI Chatbot & RAG -->
+        <article class="tech-card">
+          <div class="card-banner">
+            <img src="../images/tech-ai-rag.jpeg" alt="LangGraph và OpenAI Agent Pipeline">
+          </div>
+          <div class="card-text-area">
+            <h2 class="card-heading">AI Chatbot &amp; RAG</h2>
+            <p class="card-body">
+              LangGraph + OpenAI API: Xây dựng trợ giảng AI, ứng dụng RAG để truy xuất học liệu, trả lời có trích dẫn và hỗ trợ phương pháp Socratic.
+            </p>
+          </div>
+        </article>
+
+        <!-- Right White Card: Cơ sở dữ liệu & Lưu trữ -->
+        <article class="tech-card">
+          <div class="card-banner dark-bg">
+            <img src="../images/tech-database.jpeg" alt="PostgreSQL, Qdrant và Redis">
+          </div>
+          <div class="card-text-area">
+            <h2 class="card-heading">Cơ sở dữ liệu &amp; Lưu trữ</h2>
+            <p class="card-body">
+              PostgreSQL + Qdrant + Redis: Quản lý dữ liệu hệ thống, lưu trữ vector học liệu phục vụ tìm kiếm ngữ nghĩa và hỗ trợ cache, xử lý tác vụ nền.
+            </p>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+
+</body></html>

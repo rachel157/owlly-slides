@@ -1,0 +1,626 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>Owlly · ScholarHub AI — Title Slide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F9FF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .slide {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background-color: #F8F9FF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 72px 96px 52px 96px;
+      overflow: hidden;
+    }
+
+    /* Subtle soft blue radial glow on the right */
+    .bg-glow-right {
+      position: absolute;
+      top: -120px;
+      right: -140px;
+      width: 1180px;
+      height: 1180px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(37, 99, 235, 0.13) 0%,
+        rgba(96, 165, 250, 0.11) 34%,
+        rgba(239, 244, 255, 0.06) 58%,
+        rgba(248, 249, 255, 0) 75%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Secondary warm amber micro-glow behind mascot */
+    .bg-glow-amber {
+      position: absolute;
+      bottom: 80px;
+      right: 180px;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(245, 158, 11, 0.07) 0%,
+        rgba(245, 158, 11, 0) 70%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Subtle academic dot pattern in top-right corner */
+    .bg-dots {
+      position: absolute;
+      top: 64px;
+      right: 88px;
+      width: 340px;
+      height: 220px;
+      background-image: radial-gradient(rgba(37, 99, 235, 0.14) 1.5px, transparent 1.5px);
+      background-size: 24px 24px;
+      mask-image: radial-gradient(ellipse at top right, black 20%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse at top right, black 20%, transparent 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top bar: Pill badge */
+    .top-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 22px;
+      border-radius: 9999px;
+      background-color: #EFF4FF;
+      border: 1px solid rgba(37, 99, 235, 0.14);
+      color: #004AC6;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+    }
+
+    .top-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #F59E0B;
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.18);
+      flex-shrink: 0;
+    }
+
+    /* Main Split Hero 60 / 40 */
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 60% 40%;
+      align-items: center;
+      gap: 32px;
+      flex: 1;
+      padding: 24px 0 16px 0;
+    }
+
+    /* Left Column (60%) */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-right: 48px;
+    }
+
+    .hero-title {
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.032em;
+      color: #0F172A;
+      margin-bottom: 24px;
+    }
+
+    .hero-title-dot {
+      color: #2563EB;
+      margin: 0 4px;
+    }
+
+    .hero-subtitle {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.38;
+      letter-spacing: -0.018em;
+      color: #2563EB;
+      max-width: 860px;
+      margin-bottom: 48px;
+    }
+
+    /* 3 compact metadata chips arranged horizontally */
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      margin-bottom: 44px;
+    }
+
+    .meta-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid #E6E9F4;
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    .meta-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .meta-icon {
+      font-size: 20px;
+      color: #2563EB;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+    }
+
+    .meta-icon.amber {
+      color: #F59E0B;
+    }
+
+    .meta-label {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #64748B;
+    }
+
+    .meta-value {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.42;
+      color: #434655;
+    }
+
+    /* Bottom highlight quote banner */
+    .quote-banner {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background-color: #EFF4FF;
+      border-left: 5px solid #2563EB;
+      border-radius: 0 16px 16px 0;
+      padding: 22px 32px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .quote-icon {
+      font-size: 28px;
+      color: #F59E0B;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+      flex-shrink: 0;
+    }
+
+    .quote-text {
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      color: #0F172A;
+    }
+
+    /* 2-column compact glossary cards below quote banner */
+    .glossary-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      width: 100%;
+      margin-top: 24px;
+    }
+
+    .glossary-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E6E9F4;
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 6px 20px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    .glossary-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .glossary-icon {
+      font-size: 20px;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
+      flex-shrink: 0;
+    }
+
+    .glossary-icon.amber {
+      color: #F59E0B;
+    }
+
+    .glossary-icon.emerald {
+      color: #10B981;
+    }
+
+    .glossary-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+
+    .glossary-title.amber {
+      color: #855300;
+    }
+
+    .glossary-title.emerald {
+      color: #006242;
+    }
+
+    .glossary-desc {
+      font-size: 15.5px;
+      font-weight: 500;
+      line-height: 1.46;
+      color: #434655;
+    }
+
+    /* Right Column (40%) */
+    .right-col {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .pedestal-stage {
+      position: relative;
+      width: 600px;
+      height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Outer soft decorative ring */
+    .pedestal-ring-outer {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(37, 99, 235, 0.22);
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(239, 244, 255, 0.9) 0%,
+        rgba(239, 244, 255, 0.35) 68%,
+        rgba(239, 244, 255, 0) 100%
+      );
+    }
+
+    /* Soft floating white-and-blue circular pedestal */
+    .pedestal-circle {
+      position: relative;
+      width: 492px;
+      height: 492px;
+      border-radius: 50%;
+      background: linear-gradient(155deg, #FFFFFF 0%, #F3F7FF 100%);
+      border: 2px solid #DCE7FE;
+      box-shadow:
+        0 32px 72px -16px rgba(37, 99, 235, 0.16),
+        0 12px 28px -8px rgba(15, 23, 42, 0.05),
+        inset 0 0 0 10px rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .pedestal-inner-white {
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .mascot-img {
+      width: 420px;
+      height: 420px;
+      object-fit: contain;
+      display: block;
+      transform: translateY(6px);
+    }
+
+    /* Subtle floating UI badges */
+    .float-badge {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid #E6E9F4;
+      border-radius: 9999px;
+      padding: 12px 20px;
+      box-shadow:
+        0 14px 32px -8px rgba(15, 23, 42, 0.10),
+        0 4px 10px -2px rgba(37, 99, 235, 0.06);
+      font-size: 17px;
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+      z-index: 3;
+    }
+
+    .float-badge-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .float-badge-icon .material-symbols-outlined {
+      font-size: 18px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+    }
+
+    .badge-rag {
+      top: 46px;
+      left: -12px;
+    }
+
+    .badge-rag .float-badge-icon {
+      background-color: #EFF4FF;
+      color: #2563EB;
+    }
+
+    .badge-socratic {
+      top: 124px;
+      right: -28px;
+    }
+
+    .badge-socratic .float-badge-icon {
+      background-color: #FEF3C7;
+      color: #D97706;
+    }
+
+    .badge-hitl {
+      bottom: 54px;
+      right: 12px;
+    }
+
+    .badge-hitl .float-badge-icon {
+      background-color: #ECFDF5;
+      color: #059669;
+    }
+
+    /* Minimal, subtle footer bar */
+    .footer-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 22px;
+      border-top: 1px solid #E6E9F4;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #434655;
+    }
+
+    .footer-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE7FE;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .footer-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .footer-page {
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #64748B;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <div class="bg-glow-right"></div>
+    <div class="bg-glow-amber"></div>
+    <div class="bg-dots"></div>
+
+    <!-- Top-left pill badge -->
+    <header class="top-bar">
+      <div class="top-pill">
+        <span class="top-pill-dot"></span>
+        <span>EdTech · AI trong giáo dục đại học</span>
+      </div>
+    </header>
+
+    <!-- Split Hero 60 / 40 -->
+    <section class="hero-grid">
+      <!-- Left Column (60%) -->
+      <div class="left-col">
+        <h1 class="hero-title">
+          Owlly<span class="hero-title-dot">·</span>ScholarHub AI
+        </h1>
+
+        <p class="hero-subtitle">
+          Trợ giảng học thuật thông minh &amp; Kho học liệu đa phương thức
+        </p>
+
+        <!-- 3 compact metadata chips arranged horizontally -->
+        <div class="meta-row">
+          <div class="meta-card">
+            <div class="meta-card-head">
+              <span class="material-symbols-outlined meta-icon">school</span>
+              <span class="meta-label">Lĩnh vực</span>
+            </div>
+            <div class="meta-value">EdTech – AI trong giáo dục đại học</div>
+          </div>
+
+          <div class="meta-card">
+            <div class="meta-card-head">
+              <span class="material-symbols-outlined meta-icon amber">auto_awesome</span>
+              <span class="meta-label">Sản phẩm</span>
+            </div>
+            <div class="meta-value">Nền tảng học tập học thuật tích hợp AI</div>
+          </div>
+
+          <div class="meta-card">
+            <div class="meta-card-head">
+              <span class="material-symbols-outlined meta-icon">groups</span>
+              <span class="meta-label">Đối tượng</span>
+            </div>
+            <div class="meta-value">Sinh viên, giảng viên và cán bộ thư viện</div>
+          </div>
+        </div>
+
+        <!-- Bottom highlight quote banner -->
+        <div class="quote-banner">
+          <span class="material-symbols-outlined quote-icon">format_quote</span>
+          <p class="quote-text">
+            Học tập thông minh hơn – Tri thức đáng tin cậy hơn.
+          </p>
+        </div>
+
+        <!-- 2-column compact glossary cards -->
+        <div class="glossary-row">
+          <div class="glossary-card">
+            <div class="glossary-head">
+              <span class="material-symbols-outlined glossary-icon amber">lightbulb</span>
+              <span class="glossary-title amber">SOCRATIC MODE</span>
+            </div>
+            <p class="glossary-desc">
+              Trợ giảng AI đặt câu hỏi gợi mở tư duy từng bước, không giải hộ bài tập.
+            </p>
+          </div>
+
+          <div class="glossary-card">
+            <div class="glossary-head">
+              <span class="material-symbols-outlined glossary-icon emerald">verified_user</span>
+              <span class="glossary-title emerald">HITL VERIFIED (Human-in-the-Loop)</span>
+            </div>
+            <p class="glossary-desc">
+              Học liệu được giảng viên và thư viện kiểm duyệt chất lượng trước khi đưa vào AI.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (40%) -->
+      <div class="right-col">
+        <div class="pedestal-stage">
+          <div class="pedestal-ring-outer"></div>
+
+          <div class="pedestal-circle">
+            <div class="pedestal-inner-white">
+              <img src="../images/owl-hero.png" alt="Owlly Mascot" class="mascot-img">
+            </div>
+          </div>
+
+          <!-- Floating UI badges -->
+          <div class="float-badge badge-rag">
+            <span class="float-badge-icon">
+              <span class="material-symbols-outlined">menu_book</span>
+            </span>
+            <span>RAG có trích dẫn</span>
+          </div>
+
+          <div class="float-badge badge-socratic">
+            <span class="float-badge-icon">
+              <span class="material-symbols-outlined">psychology</span>
+            </span>
+            <span>Socratic Mode</span>
+          </div>
+
+          <div class="float-badge badge-hitl">
+            <span class="float-badge-icon">
+              <span class="material-symbols-outlined">verified_user</span>
+            </span>
+            <span>HITL Verified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Minimal, subtle footer bar -->
+    <footer class="footer-bar">
+      <div class="footer-brand">
+        <div class="footer-avatar">
+          <img src="../images/owl-avatar.png" alt="Owlly Avatar">
+        </div>
+        <span>Owlly · ScholarHub AI</span>
+      </div>
+      <div class="footer-page">01 / 11</div>
+    </footer>
+  </main>
+
+
+</body></html>

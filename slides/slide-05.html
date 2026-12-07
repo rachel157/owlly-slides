@@ -1,0 +1,954 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>Owlly · ScholarHub AI — Kiến trúc hệ thống</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F9FF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .slide {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background-color: #F8F9FF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 56px 96px 46px 96px;
+      overflow: hidden;
+    }
+
+    /* Ambient background glows */
+    .bg-glow-top {
+      position: absolute;
+      top: -220px;
+      right: 120px;
+      width: 820px;
+      height: 820px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(37, 99, 235, 0.075) 0%,
+        rgba(239, 244, 255, 0.04) 55%,
+        rgba(248, 249, 255, 0) 75%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    .header-block {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2563EB;
+    }
+
+    .eyebrow-line {
+      width: 28px;
+      height: 2.5px;
+      border-radius: 9999px;
+      background-color: #2563EB;
+    }
+
+    .main-title {
+      font-size: 50px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.028em;
+      color: #0F172A;
+    }
+
+    .subtitle {
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #434655;
+    }
+
+    /* Main Split 68% Left / 32% Right */
+    .main-split {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 68% 1fr;
+      gap: 28px;
+      flex: 1;
+      margin-bottom: 24px;
+      min-height: 0;
+    }
+
+    /* Left: Architecture Diagram Container Card */
+    .diagram-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E6E9F4;
+      border-radius: 18px;
+      padding: 28px 34px;
+      box-shadow:
+        0 12px 32px -12px rgba(15, 23, 42, 0.05),
+        0 2px 8px -2px rgba(15, 23, 42, 0.02);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      background-image: radial-gradient(#DCE4F5 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+
+    .layer-band {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .layer-tag {
+      width: 122px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #64748B;
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 8px;
+      padding: 7px 10px;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .layer-content {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Layer 1: Client */
+    .client-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      width: 100%;
+      justify-content: center;
+    }
+
+    .arch-node {
+      background-color: #FFFFFF;
+      border: 1.5px solid #D8E2F6;
+      border-radius: 14px;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.06);
+    }
+
+    .node-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .node-icon .material-symbols-outlined {
+      font-size: 24px;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .icon-blue {
+      background-color: #EFF4FF;
+      color: #2563EB;
+    }
+
+    .icon-navy {
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .icon-emerald {
+      background-color: #ECFDF5;
+      color: #059669;
+    }
+
+    .icon-amber {
+      background-color: #FEF3C7;
+      color: #D97706;
+    }
+
+    .node-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .node-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+
+    .node-sub {
+      font-size: 14px;
+      font-weight: 600;
+      color: #64748B;
+      line-height: 1.3;
+    }
+
+    .horiz-arrow {
+      display: flex;
+      align-items: center;
+      color: #2563EB;
+    }
+
+    .horiz-line {
+      width: 46px;
+      height: 2.5px;
+      background-color: #2563EB;
+      border-radius: 2px;
+    }
+
+    .horiz-arrow .material-symbols-outlined {
+      font-size: 24px;
+      margin-left: -8px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Orthogonal Vertical Connectors */
+    .connector-row {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      padding-left: 140px;
+      height: 44px;
+      justify-content: center;
+    }
+
+    .v-arrow-wrap {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
+
+    .v-line {
+      width: 2.5px;
+      height: 100%;
+      background-color: #2563EB;
+    }
+
+    .v-head {
+      position: absolute;
+      bottom: -5px;
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 8px solid #2563EB;
+    }
+
+    .protocol-pill {
+      position: absolute;
+      left: 20px;
+      background-color: #EFF4FF;
+      border: 1px solid #BFDBFE;
+      color: #2563EB;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 9999px;
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+      box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.14);
+    }
+
+    /* Layer 2: Application Server */
+    .server-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+    }
+
+    .backend-hub {
+      background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%);
+      border: 1.5px solid #1D4ED8;
+      border-radius: 15px;
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -8px rgba(37, 99, 235, 0.34);
+      min-width: 280px;
+    }
+
+    .backend-hub .node-title {
+      color: #FFFFFF;
+      font-size: 21px;
+    }
+
+    .backend-hub .node-sub {
+      color: #DBEAFE;
+      font-size: 14px;
+    }
+
+    .async-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .async-line-row {
+      display: flex;
+      align-items: center;
+      color: #10B981;
+    }
+
+    .async-dashed {
+      width: 44px;
+      height: 0;
+      border-top: 2.5px dashed #10B981;
+    }
+
+    .async-line-row .material-symbols-outlined {
+      font-size: 20px;
+      margin-left: -6px;
+    }
+
+    .async-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #059669;
+      background-color: #ECFDF5;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .worker-module {
+      background-color: #FFFFFF;
+      border: 1.5px solid #6EE7B7;
+      border-radius: 15px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 8px 22px -8px rgba(16, 185, 129, 0.16);
+      max-width: 430px;
+    }
+
+    .worker-module .node-title {
+      font-size: 18px;
+      color: #065F46;
+    }
+
+    .worker-module .node-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #434655;
+      line-height: 1.38;
+    }
+
+    /* Bus connector from Layer 2 to Layer 3 (4 Data nodes) */
+    .bus-connector {
+      position: relative;
+      z-index: 2;
+      padding-left: 140px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bus-svg {
+      width: 100%;
+      height: 36px;
+      overflow: visible;
+    }
+
+    /* Layer 3: Data & Storage (4 nodes) */
+    .data-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      width: 100%;
+    }
+
+    .data-node {
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE4F5;
+      border-radius: 13px;
+      padding: 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.05);
+    }
+
+    .data-node-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background-color: #EFF4FF;
+      color: #3F5B94;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .data-node-icon .material-symbols-outlined {
+      font-size: 21px;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .data-node-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .data-node-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #64748B;
+    }
+
+    /* Layer 4: AI Services (Highlighted Blue/Amber Box) */
+    .ai-services-box {
+      width: 100%;
+      background: linear-gradient(90deg, #EFF4FF 0%, #FFFFFF 52%, #FFFBEB 100%);
+      border: 1.5px solid #93C5FD;
+      border-radius: 15px;
+      padding: 16px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      box-shadow:
+        0 10px 26px -10px rgba(37, 99, 235, 0.16),
+        inset 0 0 0 1px rgba(245, 158, 11, 0.14);
+    }
+
+    .ai-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .ai-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563EB 0%, #3F5B94 100%);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .ai-icon-badge .material-symbols-outlined {
+      font-size: 24px;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .ai-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .ai-chips {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ai-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      background-color: #FFFFFF;
+      border: 1px solid #DCE7FE;
+      color: #2563EB;
+    }
+
+    .ai-chip.amber {
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #B45309;
+      background-color: #FFFBEB;
+    }
+
+    /* Right: 2 Stacked Clean Info Cards */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .info-card {
+      flex: 1;
+      background-color: #FFFFFF;
+      border: 1px solid #E6E9F4;
+      border-radius: 18px;
+      padding: 32px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow:
+        0 10px 30px -10px rgba(15, 23, 42, 0.05),
+        0 2px 8px -2px rgba(15, 23, 42, 0.02);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .info-card.navy-accent {
+      border-top: 4px solid #2563EB;
+    }
+
+    .info-card.emerald-accent {
+      border-top: 4px solid #10B981;
+    }
+
+    .info-card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .info-icon .material-symbols-outlined {
+      font-size: 26px;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .info-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+
+    .info-body {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.58;
+      color: #434655;
+    }
+
+    .flow-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 6px;
+    }
+
+    .flow-step-chip {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #3F5B94;
+      background-color: #EFF4FF;
+      padding: 6px 12px;
+      border-radius: 8px;
+    }
+
+    .flow-sep {
+      font-size: 14px;
+      font-weight: 800;
+      color: #2563EB;
+    }
+
+    .async-task-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    .task-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #065F46;
+      background-color: #ECFDF5;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      padding: 6px 13px;
+      border-radius: 9999px;
+    }
+
+    .task-chip .material-symbols-outlined {
+      font-size: 16px;
+    }
+
+    /* Minimal Footer */
+    .footer-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid #E6E9F4;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #434655;
+    }
+
+    .footer-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE7FE;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .footer-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .footer-page {
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #64748B;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <div class="bg-glow-top"></div>
+
+    <!-- Header -->
+    <header class="header-block">
+      <div class="eyebrow">
+        <span>05 · SYSTEM ARCHITECTURE</span>
+      </div>
+      <h1 class="main-title">Kiến trúc tổng thể hệ thống Owlly</h1>
+      <p class="subtitle">
+        Mô hình Client–Server tích hợp AI Services, Vector Search và xử lý tác vụ nền bất đồng bộ
+      </p>
+    </header>
+
+    <!-- Main Split: 68% Architecture Diagram / 32% Explanation Cards -->
+    <section class="main-split">
+      <!-- Left 68%: Layered Architecture Diagram -->
+      <div class="diagram-card">
+        <!-- Layer 1: Client -->
+        <div class="layer-band">
+          <div class="layer-tag">Layer 1<br>Client</div>
+          <div class="layer-content">
+            <div class="client-row">
+              <div class="arch-node">
+                <div class="node-icon icon-blue">
+                  <span class="material-symbols-outlined">school</span>
+                </div>
+                <div class="node-text">
+                  <div class="node-title">Người dùng</div>
+                  <div class="node-sub">Sinh viên, Giảng viên, Thư viện</div>
+                </div>
+              </div>
+
+              <div class="horiz-arrow" aria-hidden="true">
+                <div class="horiz-line"></div>
+                <span class="material-symbols-outlined">arrow_right_alt</span>
+              </div>
+
+              <div class="arch-node" style="background-color: #F8FAFF; border-color: #93C5FD;">
+                <div class="node-icon icon-blue">
+                  <span class="material-symbols-outlined">web</span>
+                </div>
+                <div class="node-text">
+                  <div class="node-title">Next.js Frontend</div>
+                  <div class="node-sub">App Router · Interactive UI</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Protocol Arrow: REST API & SSE -->
+        <div class="connector-row">
+          <div class="v-arrow-wrap">
+            <div class="v-line"></div>
+            <div class="v-head"></div>
+            <span class="protocol-pill">REST API &amp; SSE</span>
+          </div>
+        </div>
+
+        <!-- Layer 2: Application Server -->
+        <div class="layer-band">
+          <div class="layer-tag">Layer 2<br>Application</div>
+          <div class="layer-content">
+            <div class="server-row">
+              <div class="backend-hub">
+                <div class="node-icon icon-navy">
+                  <span class="material-symbols-outlined">dns</span>
+                </div>
+                <div class="node-text">
+                  <div class="node-title">FastAPI Backend</div>
+                  <div class="node-sub">API Gateway · RAG Orchestrator</div>
+                </div>
+              </div>
+
+              <div class="async-connector">
+                <span class="async-tag">Async Queue</span>
+                <div class="async-line-row">
+                  <div class="async-dashed"></div>
+                  <span class="material-symbols-outlined">arrow_forward</span>
+                </div>
+              </div>
+
+              <div class="worker-module">
+                <div class="node-icon icon-emerald">
+                  <span class="material-symbols-outlined">settings_suggest</span>
+                </div>
+                <div class="node-text">
+                  <div class="node-title">Background Worker</div>
+                  <div class="node-sub">
+                    OCR, xử lý tài liệu, nhận dạng giọng nói, sinh nội dung bất đồng bộ
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Orthogonal 4-Branch Bus Connector -->
+        <div class="bus-connector" aria-hidden="true">
+          <svg class="bus-svg" viewBox="0 0 800 36" preserveAspectRatio="none">
+            <!-- Center vertical drop -->
+            <line x1="400" y1="0" x2="400" y2="16" stroke="#3F5B94" stroke-width="2.2"></line>
+            <!-- Horizontal bus -->
+            <line x1="95" y1="16" x2="705" y2="16" stroke="#3F5B94" stroke-width="2.2"></line>
+            <!-- 4 vertical drops to data nodes -->
+            <line x1="95" y1="16" x2="95" y2="34" stroke="#3F5B94" stroke-width="2.2"></line>
+            <line x1="298" y1="16" x2="298" y2="34" stroke="#3F5B94" stroke-width="2.2"></line>
+            <line x1="502" y1="16" x2="502" y2="34" stroke="#3F5B94" stroke-width="2.2"></line>
+            <line x1="705" y1="16" x2="705" y2="34" stroke="#3F5B94" stroke-width="2.2"></line>
+          </svg>
+        </div>
+
+        <!-- Layer 3: Data & Storage -->
+        <div class="layer-band">
+          <div class="layer-tag">Layer 3<br>Data &amp; Storage</div>
+          <div class="layer-content">
+            <div class="data-grid">
+              <div class="data-node">
+                <div class="data-node-icon">
+                  <span class="material-symbols-outlined">database</span>
+                </div>
+                <div class="data-node-title">PostgreSQL</div>
+                <div class="data-node-sub">Dữ liệu hệ thống</div>
+              </div>
+
+              <div class="data-node">
+                <div class="data-node-icon" style="background-color: #EEF2FF; color: #2563EB;">
+                  <span class="material-symbols-outlined">hub</span>
+                </div>
+                <div class="data-node-title">Qdrant</div>
+                <div class="data-node-sub">Vector Database</div>
+              </div>
+
+              <div class="data-node">
+                <div class="data-node-icon" style="background-color: #FEF2F2; color: #DC2626;">
+                  <span class="material-symbols-outlined">bolt</span>
+                </div>
+                <div class="data-node-title">Redis</div>
+                <div class="data-node-sub">Cache &amp; Queue</div>
+              </div>
+
+              <div class="data-node">
+                <div class="data-node-icon" style="background-color: #ECFDF5; color: #059669;">
+                  <span class="material-symbols-outlined">cloud_upload</span>
+                </div>
+                <div class="data-node-title">Object Storage</div>
+                <div class="data-node-sub">Lưu trữ học liệu</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector to AI Services -->
+        <div class="connector-row" style="height: 32px;">
+          <div class="v-arrow-wrap">
+            <div class="v-line" style="background-color: #3F5B94;"></div>
+            <div class="v-head" style="border-top-color: #3F5B94;"></div>
+          </div>
+        </div>
+
+        <!-- Layer 4: AI Services -->
+        <div class="layer-band">
+          <div class="layer-tag">Layer 4<br>AI Services</div>
+          <div class="layer-content">
+            <div class="ai-services-box">
+              <div class="ai-left">
+                <div class="ai-icon-badge">
+                  <span class="material-symbols-outlined">neurology</span>
+                </div>
+                <div class="ai-title">AI Services: OpenAI API &amp; Deepgram</div>
+              </div>
+              <div class="ai-chips">
+                <span class="ai-chip">LLM &amp; Embeddings</span>
+                <span class="ai-chip amber">Speech-to-Text</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 32%: 2 Stacked Explanation Cards -->
+      <aside class="right-col">
+        <!-- Card 1 -->
+        <article class="info-card navy-accent">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="info-card-header">
+              <div class="info-icon icon-blue">
+                <span class="material-symbols-outlined">alt_route</span>
+              </div>
+              <h2 class="info-title">Luồng hoạt động chính</h2>
+            </div>
+            <p class="info-body">
+              Người dùng → Next.js Frontend → FastAPI Backend → PostgreSQL / Qdrant / Redis / Object Storage → AI Services.
+            </p>
+          </div>
+          <div class="flow-pills">
+            <span class="flow-step-chip">Client</span>
+            <span class="flow-sep">→</span>
+            <span class="flow-step-chip">REST / SSE</span>
+            <span class="flow-sep">→</span>
+            <span class="flow-step-chip">Backend</span>
+            <span class="flow-sep">→</span>
+            <span class="flow-step-chip">Data &amp; AI</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="info-card emerald-accent">
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="info-card-header">
+              <div class="info-icon icon-emerald">
+                <span class="material-symbols-outlined">memory</span>
+              </div>
+              <h2 class="info-title">Xử lý bất đồng bộ</h2>
+            </div>
+            <p class="info-body">
+              Các tác vụ nặng như OCR, xử lý tài liệu, nhận dạng giọng nói và sinh nội dung được xử lý bất đồng bộ thông qua Background Worker.
+            </p>
+          </div>
+          <div class="async-task-chips">
+            <span class="task-chip">
+              <span class="material-symbols-outlined">document_scanner</span>
+              <span>OCR</span>
+            </span>
+            <span class="task-chip">
+              <span class="material-symbols-outlined">description</span>
+              <span>Tài liệu</span>
+            </span>
+            <span class="task-chip">
+              <span class="material-symbols-outlined">graphic_eq</span>
+              <span>Giọng nói</span>
+            </span>
+            <span class="task-chip">
+              <span class="material-symbols-outlined">auto_awesome</span>
+              <span>Sinh nội dung</span>
+            </span>
+          </div>
+        </article>
+      </aside>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="footer-bar">
+      <div class="footer-brand">
+        <div class="footer-avatar">
+          <img src="../images/owl-avatar.png" alt="Owlly Avatar">
+        </div>
+        <span>Owlly · ScholarHub AI</span>
+      </div>
+      <div class="footer-page">05 / 11</div>
+    </footer>
+  </main>
+
+
+</body></html>

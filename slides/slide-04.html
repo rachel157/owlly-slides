@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="vi"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=1920, initial-scale=1.0">
+  <title>Owlly · ScholarHub AI — Trình diễn sản phẩm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1920px;
+      height: 1080px;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8F9FF;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .slide {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      background-color: #F8F9FF;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 60px 96px 48px 96px;
+      overflow: hidden;
+    }
+
+    /* Ambient background glows */
+    .bg-glow-top-right {
+      position: absolute;
+      top: -200px;
+      right: -120px;
+      width: 860px;
+      height: 860px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(37, 99, 235, 0.08) 0%,
+        rgba(239, 244, 255, 0.04) 55%,
+        rgba(248, 249, 255, 0) 75%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow-bottom-left {
+      position: absolute;
+      bottom: -200px;
+      left: -100px;
+      width: 720px;
+      height: 720px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 50%,
+        rgba(16, 185, 129, 0.04) 0%,
+        rgba(245, 158, 11, 0.03) 45%,
+        rgba(248, 249, 255, 0) 72%
+      );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    .header-block {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2563EB;
+    }
+
+    .eyebrow-line {
+      width: 28px;
+      height: 2.5px;
+      border-radius: 9999px;
+      background-color: #2563EB;
+    }
+
+    .main-title {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.028em;
+      color: #0F172A;
+    }
+
+    /* Horizontal 4-Step User Journey Flow */
+    .journey-flow {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+      margin-bottom: 30px;
+    }
+
+    .step-card {
+      flex: 1;
+      min-width: 0;
+      background-color: #FFFFFF;
+      border: 1px solid #E6E9F4;
+      border-radius: 16px;
+      padding: 26px 26px 30px 26px;
+      display: flex;
+      flex-direction: column;
+      box-shadow:
+        0 10px 30px -10px rgba(15, 23, 42, 0.05),
+        0 2px 8px -2px rgba(15, 23, 42, 0.02);
+      position: relative;
+    }
+
+    .step-pill-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      padding: 7px 16px;
+      border-radius: 9999px;
+    }
+
+    .pill-blue {
+      background-color: #EFF4FF;
+      color: #2563EB;
+      border: 1px solid rgba(37, 99, 235, 0.16);
+    }
+
+    .pill-emerald {
+      background-color: #ECFDF5;
+      color: #059669;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+    }
+
+    .pill-amber {
+      background-color: #FEF3C7;
+      color: #B45309;
+      border: 1px solid rgba(245, 158, 11, 0.24);
+    }
+
+    .step-mascot-stage {
+      width: 100%;
+      height: 210px;
+      border-radius: 14px;
+      background: radial-gradient(circle at 50% 50%, #FFFFFF 50%, #F3F7FF 100%);
+      border: 1px solid #EDF2FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .step-mascot-stage.emerald-tint {
+      background: radial-gradient(circle at 50% 50%, #FFFFFF 50%, #ECFDF5 100%);
+      border-color: rgba(16, 185, 129, 0.14);
+    }
+
+    .step-mascot-stage.amber-tint {
+      background: radial-gradient(circle at 50% 50%, #FFFFFF 50%, #FFFBEB 100%);
+      border-color: rgba(245, 158, 11, 0.16);
+    }
+
+    .mascot-circle {
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .mascot-img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .step-title {
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.26;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      margin-bottom: 12px;
+    }
+
+    .step-body {
+      font-size: 18.5px;
+      font-weight: 500;
+      line-height: 1.56;
+      color: #434655;
+    }
+
+    /* Clean Blue Arrow Connectors */
+    .flow-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 40px;
+      position: relative;
+    }
+
+    .arrow-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #EFF4FF;
+      border: 1.5px solid #BFDBFE;
+      color: #2563EB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.18);
+    }
+
+    .arrow-badge .material-symbols-outlined {
+      font-size: 22px;
+      font-variation-settings: 'FILL' 0, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Compact Demo Video Highlight Bar */
+    .demo-banner {
+      position: relative;
+      z-index: 2;
+      background-color: #19335E;
+      border-radius: 16px;
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: 0 14px 34px -10px rgba(25, 51, 94, 0.28);
+      margin-bottom: 24px;
+    }
+
+    .demo-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .play-thumb {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #2563EB 0%, #3B82F6 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px -4px rgba(37, 99, 235, 0.45);
+      flex-shrink: 0;
+    }
+
+    .play-thumb .material-symbols-outlined {
+      font-size: 32px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 32;
+    }
+
+    .demo-label-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .demo-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.015em;
+    }
+
+    .demo-sub {
+      font-size: 15px;
+      font-weight: 500;
+      color: #BFDBFE;
+    }
+
+    .duration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 9999px;
+      flex-shrink: 0;
+    }
+
+    .duration-badge .material-symbols-outlined {
+      font-size: 20px;
+      color: #F59E0B;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+    }
+
+    /* Minimal Footer */
+    .footer-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid #E6E9F4;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 17px;
+      font-weight: 600;
+      color: #434655;
+    }
+
+    .footer-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCE7FE;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px;
+    }
+
+    .footer-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .footer-page {
+      font-size: 17px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #64748B;
+      letter-spacing: 0.04em;
+    }
+  </style>
+</head>
+<body>
+  <main class="slide">
+    <div class="bg-glow-top-right"></div>
+    <div class="bg-glow-bottom-left"></div>
+
+    <!-- Header -->
+    <header class="header-block">
+      <div class="eyebrow">
+        <span>04 · PRODUCT DEMO</span>
+      </div>
+      <h1 class="main-title">Một hành trình học tập hoàn chỉnh với Owlly</h1>
+    </header>
+
+    <!-- Horizontal 4-Step User Journey Flow -->
+    <section class="journey-flow">
+      <!-- Step 1 -->
+      <article class="step-card">
+        <div class="step-pill-row">
+          <span class="step-pill pill-blue">Bước 1</span>
+        </div>
+        <div class="step-mascot-stage">
+          <div class="mascot-circle">
+            <img src="../images/owl-lecturer.png" alt="Bước 1 Upload học liệu" class="mascot-img">
+          </div>
+        </div>
+        <h2 class="step-title">Upload học liệu</h2>
+        <p class="step-body">
+          Giảng viên tải lên PDF, Slide, Word hoặc Video. Hệ thống hiển thị tiến trình xử lý theo thời gian thực.
+        </p>
+      </article>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <div class="arrow-badge">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <article class="step-card">
+        <div class="step-pill-row">
+          <span class="step-pill pill-emerald">Bước 2</span>
+        </div>
+        <div class="step-mascot-stage emerald-tint">
+          <div class="mascot-circle">
+            <img src="../images/owl-stamp.png" alt="Bước 2 Kiểm duyệt HITL" class="mascot-img">
+          </div>
+        </div>
+        <h2 class="step-title">Kiểm duyệt HITL</h2>
+        <p class="step-body">
+          Kiểm tra tài liệu gốc và các đoạn trích đã bóc tách, chỉnh sửa nếu cần rồi phê duyệt xuất bản.
+        </p>
+      </article>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <div class="arrow-badge">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <article class="step-card">
+        <div class="step-pill-row">
+          <span class="step-pill pill-blue">Bước 3</span>
+        </div>
+        <div class="step-mascot-stage">
+          <div class="mascot-circle">
+            <img src="../images/owl-peering.png" alt="Bước 3 Hỏi đáp với Owlly AI" class="mascot-img">
+          </div>
+        </div>
+        <h2 class="step-title">Hỏi đáp với Owlly AI</h2>
+        <p class="step-body">
+          Sinh viên đặt câu hỏi, nhận câu trả lời có trích dẫn trang tài liệu hoặc mốc thời gian video.
+        </p>
+      </article>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <div class="arrow-badge">
+          <span class="material-symbols-outlined">arrow_forward</span>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <article class="step-card">
+        <div class="step-pill-row">
+          <span class="step-pill pill-amber">Bước 4</span>
+        </div>
+        <div class="step-mascot-stage amber-tint">
+          <div class="mascot-circle">
+            <img src="../images/owl-socratic.png" alt="Bước 4 Luyện tập và đánh giá" class="mascot-img">
+          </div>
+        </div>
+        <h2 class="step-title">Luyện tập và đánh giá</h2>
+        <p class="step-body">
+          Tạo Mini-Quiz, trả lời câu hỏi và xem kết quả Practice Mastery.
+        </p>
+      </article>
+    </section>
+
+    <!-- Bottom Compact Demo Video Highlight Bar -->
+    <section class="demo-banner" aria-label="Tài liệu demo">
+      <div class="demo-left">
+        <div class="play-thumb">
+          <span class="material-symbols-outlined">play_arrow</span>
+        </div>
+        <div class="demo-label-group">
+          <div class="demo-title">Tài liệu demo: video_demo.mp4</div>
+          <div class="demo-sub">Trình diễn trực tiếp luồng xử lý từ giảng viên đến sinh viên</div>
+        </div>
+      </div>
+
+      <div class="duration-badge">
+        <span class="material-symbols-outlined">schedule</span>
+        <span>Thời lượng: Tối đa 5 phút</span>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="footer-bar">
+      <div class="footer-brand">
+        <div class="footer-avatar">
+          <img src="../images/owl-avatar.png" alt="Owlly Avatar">
+        </div>
+        <span>Owlly · ScholarHub AI</span>
+      </div>
+      <div class="footer-page">04 / 11</div>
+    </footer>
+  </main>
+
+
+</body></html>
