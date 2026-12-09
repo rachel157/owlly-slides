@@ -337,6 +337,55 @@
       letter-spacing: 0.04em;
     }
   </style>
+<style id="presentation-scale-upgrade">
+
+    /* === Presentation Scale Upgrade (1920x1080 Projector-Ready) === */
+    .slide { padding: 40px 60px 34px 60px !important; }
+    .eyebrow { font-size: 19px !important; }
+    .main-title { font-size: 58px !important; line-height: 1.12 !important; }
+    .subtitle { font-size: 25px !important; line-height: 1.4 !important; }
+    .footer-bar { padding-top: 16px !important; }
+    .footer-brand, .footer-page { font-size: 19px !important; }
+    .footer-avatar { width: 34px !important; height: 34px !important; }
+
+    .key-tags {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .key-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: #EFF4FF;
+      color: #1D4ED8;
+      border: 1px solid #DBEAFE;
+    }
+    .key-tag.amber { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+    .key-tag.coral { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+    .key-tag.emerald { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .key-tag.indigo { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+
+
+    .cards-grid { gap: 22px !important; }
+    .feature-card { padding: 26px 26px 24px !important; display: flex; flex-direction: column; }
+    .num-badge { font-size: 18px !important; padding: 6px 14px !important; }
+    .core-pill { font-size: 15px !important; padding: 6px 13px !important; }
+    .mascot-stage { height: 220px !important; }
+    .mascot-circle-bg { width: 196px !important; height: 196px !important; }
+    .mascot-img { width: 174px !important; height: 174px !important; object-fit: contain !important; }
+    .card-title { font-size: 28px !important; line-height: 1.24 !important; }
+    .card-body { font-size: 21px !important; line-height: 1.45 !important; }
+    .key-tag { font-size: 15px !important; padding: 6px 12px !important; }
+    
+  </style>
 </head>
 <body>
   <main class="slide">
@@ -368,6 +417,7 @@
         <p class="card-body">
           Số hóa học liệu đa định dạng, tự động bóc tách nội dung và kiểm duyệt HITL trước khi đưa vào kho tri thức AI.
         </p>
+        <div class="key-tags"><span class="key-tag emerald">PDF · Slide · Video</span><span class="key-tag emerald">HITL</span></div>
       </article>
 
       <!-- Column 2 (Core Feature Highlight) -->
@@ -388,6 +438,7 @@
         <p class="card-body">
           Hỏi đáp dựa trên RAG, trích dẫn chính xác số trang hoặc mốc thời gian video; sử dụng Socratic Mode để gợi mở thay vì giải hộ bài tập.
         </p>
+        <div class="key-tags"><span class="key-tag">RAG + Trích dẫn</span><span class="key-tag">Socratic Mode</span></div>
       </article>
 
       <!-- Column 3 -->
@@ -404,6 +455,7 @@
         <p class="card-body">
           Tự động tạo Study Notes, Video Checkpoints và Mini-Quiz giúp sinh viên chủ động học và đánh giá kiến thức.
         </p>
+        <div class="key-tags"><span class="key-tag amber">Study Notes</span><span class="key-tag amber">Mini-Quiz</span></div>
       </article>
 
       <!-- Column 4 -->
@@ -420,6 +472,7 @@
         <p class="card-body">
           Chia sẻ tài liệu, kinh nghiệm học tập, hướng dẫn gợi mở và xây dựng lộ trình ôn thi cộng đồng.
         </p>
+        <div class="key-tags"><span class="key-tag indigo">Chia sẻ tri thức</span><span class="key-tag indigo">Lộ trình ôn thi</span></div>
       </article>
     </section>
 

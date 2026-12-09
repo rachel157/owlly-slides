@@ -363,6 +363,56 @@
       letter-spacing: 0.04em;
     }
   </style>
+<style id="presentation-scale-upgrade">
+
+    /* === Presentation Scale Upgrade (1920x1080 Projector-Ready) === */
+    .slide { padding: 40px 60px 34px 60px !important; }
+    .eyebrow { font-size: 19px !important; }
+    .main-title { font-size: 58px !important; line-height: 1.12 !important; }
+    .subtitle { font-size: 25px !important; line-height: 1.4 !important; }
+    .footer-bar { padding-top: 16px !important; }
+    .footer-brand, .footer-page { font-size: 19px !important; }
+    .footer-avatar { width: 34px !important; height: 34px !important; }
+
+    .key-tags {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .key-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 9999px;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      background: #EFF4FF;
+      color: #1D4ED8;
+      border: 1px solid #DBEAFE;
+    }
+    .key-tag.amber { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
+    .key-tag.coral { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
+    .key-tag.emerald { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
+    .key-tag.indigo { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
+
+
+    .mascot-badge-tag { font-size: 15px !important; }
+    .mascot-badge-text { font-size: 20px !important; }
+    .team-grid { gap: 22px !important; }
+    .member-card { padding: 28px 24px 24px !important; display: flex; flex-direction: column; align-items: center; }
+    .member-name { font-size: 29px !important; }
+    .role-pill { font-size: 18px !important; padding: 7px 16px !important; }
+    .member-desc { font-size: 21px !important; line-height: 1.45 !important; }
+    .key-tags { justify-content: center; }
+    .competency-heading { font-size: 22px !important; }
+    .competency-pill { padding: 16px 20px !important; }
+    .comp-text { font-size: 21px !important; line-height: 1.38 !important; }
+    
+  </style>
 </head>
 <body>
   <main class="slide">
@@ -402,6 +452,7 @@
         <p class="member-desc">
           Quản lý dự án, phân tích nghiệp vụ, kiểm thử và đảm bảo chất lượng
         </p>
+        <div class="key-tags"><span class="key-tag">Agile · BA</span><span class="key-tag emerald">QA Testing</span></div>
       </article>
 
       <!-- Member 2 -->
@@ -417,6 +468,7 @@
         <p class="member-desc">
           Xây dựng giao diện Next.js và trải nghiệm người dùng
         </p>
+        <div class="key-tags"><span class="key-tag">Next.js · React</span><span class="key-tag indigo">UI/UX</span></div>
       </article>
 
       <!-- Member 3 -->
@@ -432,6 +484,7 @@
         <p class="member-desc">
           API FastAPI, Database, RBAC, RAG, LangGraph và AI Agent
         </p>
+        <div class="key-tags"><span class="key-tag">FastAPI · DB</span><span class="key-tag amber">RAG · LangGraph</span></div>
       </article>
 
       <!-- Member 4 -->
@@ -447,6 +500,7 @@
         <p class="member-desc">
           Hạ tầng triển khai, CI/CD, Docker và vận hành hệ thống
         </p>
+        <div class="key-tags"><span class="key-tag emerald">Docker · CI/CD</span><span class="key-tag">Cloud Ops</span></div>
       </article>
     </section>
 
