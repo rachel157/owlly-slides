@@ -417,11 +417,12 @@
     let gridBuilt = false;
     let hideTimer = null;
 
-    // Pre-create iframes for smooth instant switching
+    // Pre-create iframes for smooth instant switching (cache-busted so updates always appear immediately)
+    const CACHE_VER = Date.now();
     const frames = SLIDES.map((s, idx) => {
       const iframe = document.createElement('iframe');
       iframe.className = 'slide-frame';
-      iframe.src = s.file;
+      iframe.src = `${s.file}?v=${CACHE_VER}`;
       iframe.title = `Slide ${idx + 1}: ${s.title}`;
       iframe.setAttribute('loading', idx <= 2 ? 'eager' : 'lazy');
       shell.appendChild(iframe);
@@ -494,7 +495,7 @@
         card.className = 'thumb-card' + (i === current ? ' active' : '');
         card.innerHTML = `
           <div class="thumb-preview">
-            <iframe src="${s.file}" tabindex="-1" loading="lazy" title="Xem trước Slide ${i + 1}"></iframe>
+            <iframe src="${s.file}?v=${CACHE_VER}" tabindex="-1" loading="lazy" title="Xem trước Slide ${i + 1}"></iframe>
           </div>
           <div class="thumb-meta">
             <span class="thumb-num">${pad2(i + 1)}</span>
