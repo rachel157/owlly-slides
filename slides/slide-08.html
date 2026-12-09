@@ -1,17 +1,15 @@
-<!DOCTYPE html><html lang="vi"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=1920, initial-scale=1.0">
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1920, initial-scale=1.0" />
   <title>Owlly · ScholarHub AI — Tiến độ và kết quả hiện tại</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet" />
   <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 1920px;
@@ -32,11 +30,10 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 60px 96px 48px 96px;
+      padding: 50px 72px 40px 72px;
       overflow: hidden;
     }
 
-    /* Ambient background glows */
     .bg-glow-right {
       position: absolute;
       top: -160px;
@@ -44,12 +41,7 @@
       width: 860px;
       height: 860px;
       border-radius: 50%;
-      background: radial-gradient(
-        circle at 50% 50%,
-        rgba(37, 99, 235, 0.08) 0%,
-        rgba(239, 244, 255, 0.04) 55%,
-        rgba(248, 249, 255, 0) 75%
-      );
+      background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.09) 0%, rgba(239, 244, 255, 0.04) 55%, rgba(248, 249, 255, 0) 75%);
       pointer-events: none;
       z-index: 0;
     }
@@ -61,11 +53,7 @@
       width: 720px;
       height: 720px;
       border-radius: 50%;
-      background: radial-gradient(
-        circle at 50% 50%,
-        rgba(16, 185, 129, 0.06) 0%,
-        rgba(248, 249, 255, 0) 72%
-      );
+      background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.06) 0%, rgba(248, 249, 255, 0) 72%);
       pointer-events: none;
       z-index: 0;
     }
@@ -76,76 +64,64 @@
       z-index: 2;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 34px;
+      gap: 8px;
+      margin-bottom: 26px;
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #2563EB;
     }
 
-    .eyebrow-line {
-      width: 28px;
-      height: 2.5px;
-      border-radius: 9999px;
-      background-color: #2563EB;
-    }
-
     .main-title {
-      font-size: 52px;
+      font-size: 56px;
       font-weight: 800;
-      line-height: 1.14;
+      line-height: 1.12;
       letter-spacing: -0.028em;
       color: #0F172A;
     }
 
     .subtitle {
-      font-size: 22px;
+      font-size: 24px;
       font-weight: 500;
       line-height: 1.4;
       color: #434655;
-      margin-top: 2px;
     }
 
-    /* Asymmetric 2-Column Split (60% Left / 40% Right) */
+    /* 2-Column Split: 44% Left / 56% Right */
     .split-grid {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 60% 1fr;
-      gap: 32px;
+      grid-template-columns: 44% 1fr;
+      gap: 28px;
       flex: 1;
-      margin-bottom: 28px;
+      margin-bottom: 22px;
       min-height: 0;
     }
 
-    /* Left Column: Completed Milestones */
+    /* Left Column */
     .left-col {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
+      min-height: 0;
     }
 
     .col-section-title {
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 22px;
+      font-size: 25px;
       font-weight: 800;
       color: #0F172A;
-      letter-spacing: -0.015em;
-      margin-bottom: 4px;
     }
 
     .col-section-title .material-symbols-outlined {
-      font-size: 24px;
+      font-size: 26px;
       color: #10B981;
       font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
     }
@@ -153,69 +129,66 @@
     .milestones-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 12px;
       flex: 1;
     }
 
     .milestone-row {
       flex: 1;
-      background-color: #FFFFFF;
+      background: #FFFFFF;
       border: 1px solid #E6E9F4;
-      border-radius: 16px;
-      padding: 22px 28px;
+      border-radius: 15px;
+      padding: 16px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      box-shadow:
-        0 8px 24px -10px rgba(15, 23, 42, 0.05),
-        0 2px 6px -2px rgba(15, 23, 42, 0.02);
+      gap: 14px;
+      box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.06);
     }
 
     .milestone-left {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
       flex: 1;
       min-width: 0;
     }
 
     .check-circle {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background-color: #10B981;
+      background: #10B981;
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 16px -4px rgba(16, 185, 129, 0.38);
+      box-shadow: 0 6px 14px -4px rgba(16, 185, 129, 0.35);
     }
 
     .check-circle .material-symbols-outlined {
-      font-size: 24px;
-      font-variation-settings: 'FILL' 0, 'wght' 700, 'GRAD' 0, 'opsz' 24;
+      font-size: 22px;
+      font-variation-settings: 'wght' 700;
     }
 
     .milestone-text {
-      font-size: 21px;
+      font-size: 22px;
       font-weight: 700;
-      line-height: 1.38;
+      line-height: 1.35;
       color: #0F172A;
-      letter-spacing: -0.012em;
     }
 
     .done-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background-color: #ECFDF5;
+      background: #ECFDF5;
       border: 1px solid rgba(16, 185, 129, 0.25);
       color: #059669;
       font-size: 14px;
       font-weight: 800;
-      padding: 7px 15px;
+      padding: 6px 13px;
       border-radius: 9999px;
       white-space: nowrap;
       flex-shrink: 0;
@@ -225,110 +198,145 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background-color: #10B981;
+      background: #10B981;
     }
 
-    /* Right Column: Highlighted Soft-Blue Card */
-    .next-card {
-      background-color: #EFF4FF;
+    .next-strip {
+      background: #FFFFFF;
+      border: 1px solid #DBEAFE;
+      border-left: 5px solid #2563EB;
+      border-radius: 14px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .next-strip-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #004AC6;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .next-strip-body {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #334155;
+    }
+
+    /* Right Column: Live Dashboard Showcase */
+    .showcase-card {
+      background: #EFF4FF;
       border: 1.5px solid #93C5FD;
       border-top: 5px solid #2563EB;
       border-radius: 20px;
-      padding: 28px 34px 32px 34px;
+      padding: 22px 26px 20px 26px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 22px;
-      box-shadow:
-        0 18px 42px -14px rgba(37, 99, 235, 0.16),
-        0 4px 12px -4px rgba(37, 99, 235, 0.06);
+      gap: 16px;
+      box-shadow: 0 18px 42px -14px rgba(37, 99, 235, 0.16);
+      min-height: 0;
     }
 
-    .mascot-stage {
-      width: 100%;
-      height: 290px;
-      background-color: #FFFFFF;
-      border: 1px solid #DCE7FE;
-      border-radius: 16px;
+    .showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .showcase-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: #004AC6;
+      letter-spacing: -0.015em;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22);
+    }
+
+    .screenshot-frame {
+      flex: 1;
+      min-height: 0;
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      padding: 12px;
-      box-shadow: 0 8px 20px -8px rgba(37, 99, 235, 0.1);
+      box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.18);
     }
 
-    .mascot-stage img {
+    .screenshot-frame img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      object-position: center center;
       display: block;
     }
 
-    .next-content {
+    .showcase-highlights {
       display: flex;
-      flex-direction: column;
-      gap: 18px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hl-chip {
       flex: 1;
-      justify-content: center;
-    }
-
-    .next-heading {
-      font-size: 28px;
-      font-weight: 800;
-      color: #004AC6;
-      letter-spacing: -0.02em;
-    }
-
-    .next-bullets {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .next-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      background-color: rgba(255, 255, 255, 0.78);
-      border: 1px solid rgba(37, 99, 235, 0.14);
+      background: #FFFFFF;
+      border: 1px solid #DCE7FE;
       border-radius: 12px;
-      padding: 14px 18px;
-    }
-
-    .next-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      background-color: #2563EB;
-      color: #FFFFFF;
+      padding: 10px 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .next-icon .material-symbols-outlined {
-      font-size: 18px;
-      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 20;
-    }
-
-    .next-text {
-      font-size: 19px;
-      font-weight: 600;
-      line-height: 1.42;
+      gap: 8px;
+      font-size: 16px;
+      font-weight: 700;
       color: #0F172A;
+      white-space: nowrap;
     }
 
-    /* Minimal Footer */
+    .hl-chip .val-blue { color: #2563EB; font-weight: 800; }
+    .hl-chip .val-emerald { color: #059669; font-weight: 800; }
+
+    /* Footer */
     .footer-bar {
       position: relative;
       z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid #E6E9F4;
     }
 
@@ -336,16 +344,16 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 600;
       color: #434655;
     }
 
     .footer-avatar {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background-color: #FFFFFF;
+      background: #FFFFFF;
       border: 1.5px solid #DCE7FE;
       overflow: hidden;
       display: flex;
@@ -354,32 +362,16 @@
       padding: 2px;
     }
 
-    .footer-avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-    }
+    .footer-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 
     .footer-page {
-      font-size: 17px;
+      font-size: 19px;
       font-weight: 700;
-      font-variant-numeric: tabular-nums;
       color: #64748B;
+      font-variant-numeric: tabular-nums;
       letter-spacing: 0.04em;
     }
   </style>
-<style id="font-size-upgrade">
-    .eyebrow { font-size: 18px !important; }
-    .main-title { font-size: 56px !important; }
-    .subtitle { font-size: 25px !important; }
-    .col-section-title { font-size: 26px !important; }
-    .milestone-text { font-size: 25px !important; line-height: 1.4 !important; }
-    .done-pill { font-size: 16px !important; }
-    .next-heading { font-size: 32px !important; }
-    .next-text { font-size: 23px !important; line-height: 1.45 !important; }
-    .footer-brand, .footer-page { font-size: 19px !important; }
-      </style>
 </head>
 <body>
   <main class="slide">
@@ -388,18 +380,16 @@
 
     <!-- Header -->
     <header class="header-block">
-      <div class="eyebrow">
-        <span>07 · TRACTION</span>
-      </div>
+      <div class="eyebrow">07 · TRACTION</div>
       <h1 class="main-title">Tiến độ và kết quả hiện tại</h1>
       <p class="subtitle">
-        Owlly đã có nền tảng kỹ thuật và các chức năng cốt lõi được triển khai trong codebase.
+        Owlly đã triển khai hoàn chỉnh các chức năng cốt lõi cùng hệ thống giám sát chi phí AI thực tế.
       </p>
     </header>
 
-    <!-- Asymmetric 2-Column Split (60% Left / 40% Right) -->
+    <!-- Main Split -->
     <section class="split-grid">
-      <!-- Left Column (60%) -->
+      <!-- Left: Completed Milestones + Next Direction -->
       <div class="left-col">
         <div class="col-section-title">
           <span class="material-symbols-outlined">task_alt</span>
@@ -409,118 +399,80 @@
         <div class="milestones-list">
           <article class="milestone-row">
             <div class="milestone-left">
-              <div class="check-circle">
-                <span class="material-symbols-outlined">check</span>
-              </div>
-              <div class="milestone-text">
-                Hệ thống quản lý học liệu đa định dạng và kiểm duyệt HITL.
-              </div>
+              <div class="check-circle"><span class="material-symbols-outlined">check</span></div>
+              <div class="milestone-text">Hệ thống quản lý học liệu đa định dạng và kiểm duyệt HITL.</div>
             </div>
-            <span class="done-pill">
-              <span class="done-dot"></span>
-              <span>Đã hoàn thiện</span>
-            </span>
+            <span class="done-pill"><span class="done-dot"></span>Đã hoàn thiện</span>
           </article>
 
           <article class="milestone-row">
             <div class="milestone-left">
-              <div class="check-circle">
-                <span class="material-symbols-outlined">check</span>
-              </div>
-              <div class="milestone-text">
-                Trợ giảng Owlly AI tích hợp RAG và Socratic Mode.
-              </div>
+              <div class="check-circle"><span class="material-symbols-outlined">check</span></div>
+              <div class="milestone-text">Trợ giảng Owlly AI tích hợp RAG và Socratic Mode.</div>
             </div>
-            <span class="done-pill">
-              <span class="done-dot"></span>
-              <span>Đã hoàn thiện</span>
-            </span>
+            <span class="done-pill"><span class="done-dot"></span>Đã hoàn thiện</span>
           </article>
 
           <article class="milestone-row">
             <div class="milestone-left">
-              <div class="check-circle">
-                <span class="material-symbols-outlined">check</span>
-              </div>
-              <div class="milestone-text">
-                Ghi chú ôn tập, Điểm kiểm tra video và Bài trắc nghiệm ngắn.
-              </div>
+              <div class="check-circle"><span class="material-symbols-outlined">check</span></div>
+              <div class="milestone-text">Ghi chú ôn tập, Điểm kiểm tra video và Bài trắc nghiệm ngắn.</div>
             </div>
-            <span class="done-pill">
-              <span class="done-dot"></span>
-              <span>Đã hoàn thiện</span>
-            </span>
+            <span class="done-pill"><span class="done-dot"></span>Đã hoàn thiện</span>
           </article>
 
           <article class="milestone-row">
             <div class="milestone-left">
-              <div class="check-circle">
-                <span class="material-symbols-outlined">check</span>
-              </div>
-              <div class="milestone-text">
-                Cộng đồng học tập và hệ thống phân quyền RBAC.
-              </div>
+              <div class="check-circle"><span class="material-symbols-outlined">check</span></div>
+              <div class="milestone-text">Cộng đồng học tập và hệ thống phân quyền RBAC.</div>
             </div>
-            <span class="done-pill">
-              <span class="done-dot"></span>
-              <span>Đã hoàn thiện</span>
-            </span>
+            <span class="done-pill"><span class="done-dot"></span>Đã hoàn thiện</span>
           </article>
+        </div>
+
+        <div class="next-strip">
+          <div class="next-strip-title">
+            <span class="material-symbols-outlined" style="font-size:20px;">trending_up</span>
+            <span>Định hướng tiếp theo</span>
+          </div>
+          <div class="next-strip-body">
+            Kiểm thử thực tế với sinh viên &amp; giảng viên · Thu thập phản hồi · Đo lường hiệu quả học tập.
+          </div>
         </div>
       </div>
 
-      <!-- Right Column (40%): Highlighted Soft-Blue Card -->
-      <aside class="next-card">
-        <div class="mascot-stage">
-          <img src="../images/owl-trend.png" alt="Owlly định hướng tăng trưởng tiếp theo">
+      <!-- Right: Real Live Usage Dashboard Screenshot -->
+      <aside class="showcase-card">
+        <div class="showcase-head">
+          <div class="showcase-title">Giám sát Chi phí &amp; Vận hành AI</div>
+          <span class="live-pill">
+            <span class="live-dot"></span>
+            <span>app-t080.owlly.io.vn</span>
+          </span>
         </div>
 
-        <div class="next-content">
-          <h2 class="next-heading">Định hướng tiếp theo</h2>
+        <div class="screenshot-frame">
+          <img src="../images/admin-usage-dashboard.jpg" alt="Owlly Admin Usage Dashboard" />
+        </div>
 
-          <div class="next-bullets">
-            <div class="next-item">
-              <div class="next-icon">
-                <span class="material-symbols-outlined">groups</span>
-              </div>
-              <div class="next-text">
-                Kiểm thử thực tế với sinh viên và giảng viên.
-              </div>
-            </div>
-
-            <div class="next-item">
-              <div class="next-icon">
-                <span class="material-symbols-outlined">reviews</span>
-              </div>
-              <div class="next-text">
-                Thu thập phản hồi trải nghiệm sử dụng.
-              </div>
-            </div>
-
-            <div class="next-item">
-              <div class="next-icon">
-                <span class="material-symbols-outlined">trending_up</span>
-              </div>
-              <div class="next-text">
-                Đo lường hiệu quả học tập thực tế.
-              </div>
-            </div>
-          </div>
+        <div class="showcase-highlights">
+          <div class="hl-chip">Tổng chi phí 30 ngày: <span class="val-blue">$0.47</span></div>
+          <div class="hl-chip">Tiết kiệm Cache &amp; Fast-Path: <span class="val-emerald">71.4%</span></div>
+          <div class="hl-chip">Giám sát theo <span class="val-blue">Tác vụ &amp; Model</span></div>
         </div>
       </aside>
     </section>
 
-    <!-- Minimal Footer -->
+    <!-- Footer -->
     <footer class="footer-bar">
       <div class="footer-brand">
         <div class="footer-avatar">
-          <img src="../images/owl-avatar.png" alt="Owlly Avatar">
+          <img src="../images/owl-avatar.png" alt="Owlly Avatar" />
         </div>
         <span>Owlly · ScholarHub AI</span>
       </div>
       <div class="footer-page">08 / 11</div>
     </footer>
   </main>
-
-
-</body></html>
+</body>
+</html>
