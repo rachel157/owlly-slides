@@ -383,77 +383,6 @@
       letter-spacing: 0.04em;
     }
   </style>
-<style id="presentation-scale-upgrade">
-
-    /* === Presentation Scale Upgrade (1920x1080 Projector-Ready) === */
-    .slide { padding: 40px 60px 34px 60px !important; }
-    .eyebrow { font-size: 19px !important; }
-    .main-title { font-size: 58px !important; line-height: 1.12 !important; }
-    .subtitle { font-size: 25px !important; line-height: 1.4 !important; }
-    .footer-bar { padding-top: 16px !important; }
-    .footer-brand, .footer-page { font-size: 19px !important; }
-    .footer-avatar { width: 34px !important; height: 34px !important; }
-
-    .key-tags {
-      margin-top: auto;
-      padding-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .key-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 9999px;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      background: #EFF4FF;
-      color: #1D4ED8;
-      border: 1px solid #DBEAFE;
-    }
-    .key-tag.amber { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
-    .key-tag.coral { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
-    .key-tag.emerald { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
-    .key-tag.indigo { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
-
-
-    .journey-flow { gap: 14px !important; }
-    .step-card { padding: 26px 24px 24px !important; display: flex; flex-direction: column; }
-    .step-pill { font-size: 18px !important; padding: 7px 16px !important; }
-    .step-mascot-stage { height: 205px !important; }
-    .mascot-circle { width: 184px !important; height: 184px !important; }
-    .mascot-img { width: 164px !important; height: 164px !important; object-fit: contain !important; }
-    .step-title { font-size: 28px !important; line-height: 1.24 !important; }
-    .step-body { font-size: 21px !important; line-height: 1.46 !important; }
-    .demo-banner { padding: 20px 28px !important; }
-    .demo-title { font-size: 26px !important; }
-    .demo-sub { font-size: 19px !important; }
-    .duration-badge { font-size: 20px !important; padding: 10px 20px !important; }
-    
-
-    /* Phương án 3 upgrade — Slide 4 */
-    .journey-flow { margin: 18px 0 !important; flex: 1 !important; }
-    .step-card { padding: 24px 24px 22px !important; }
-    .step-mascot-stage { height: 220px !important; margin-bottom: 18px !important; }
-    .mascot-circle { width: 196px !important; height: 196px !important; }
-    .mascot-img { width: 178px !important; height: 178px !important; object-fit: contain !important; }
-    .step-title { font-size: 29px !important; margin-bottom: 14px !important; }
-    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
-    .bullet-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 22px; line-height: 1.4; color: #334155; font-weight: 500; }
-    .b-chk { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; margin-top: 3px; }
-    .b-chk.blue { background: #DBEAFE; color: #1D4ED8; }
-    .b-chk.emerald { background: #D1FAE5; color: #047857; }
-    .b-chk.amber { background: #FEF3C7; color: #B45309; }
-    .key-tag { font-size: 16px !important; padding: 8px 15px !important; }
-    .demo-banner { padding: 22px 30px !important; }
-    .demo-title { font-size: 28px !important; }
-    .demo-sub { font-size: 20px !important; }
-    .duration-badge { font-size: 21px !important; }
-
-  </style>
 </head>
 <body>
   <main class="slide">
@@ -481,11 +410,9 @@
           </div>
         </div>
         <h2 class="step-title">Upload học liệu</h2>
-        <ul class="bullet-list">
-          <li><span class="b-chk blue">✓</span><span>Giảng viên tải lên PDF, Slide, Word hoặc Video.</span></li>
-          <li><span class="b-chk blue">✓</span><span>Theo dõi tiến trình bóc tách dữ liệu theo thời gian thực.</span></li>
-        </ul>
-        <div class="key-tags"><span class="key-tag">Realtime Progress</span></div>
+        <p class="step-body">
+          Giảng viên tải lên PDF, Slide, Word hoặc Video. Hệ thống hiển thị tiến trình xử lý theo thời gian thực.
+        </p>
       </article>
 
       <div class="flow-arrow" aria-hidden="true">
@@ -505,11 +432,9 @@
           </div>
         </div>
         <h2 class="step-title">Kiểm duyệt HITL</h2>
-        <ul class="bullet-list">
-          <li><span class="b-chk emerald">✓</span><span>Đối chiếu tài liệu gốc với các đoạn trích đã bóc tách.</span></li>
-          <li><span class="b-chk emerald">✓</span><span>Chỉnh sửa trực tiếp nếu cần và phê duyệt xuất bản.</span></li>
-        </ul>
-        <div class="key-tags"><span class="key-tag emerald">Đối chiếu &amp; Phê duyệt</span></div>
+        <p class="step-body">
+          Kiểm tra tài liệu gốc và các đoạn trích đã bóc tách, chỉnh sửa nếu cần rồi phê duyệt xuất bản.
+        </p>
       </article>
 
       <div class="flow-arrow" aria-hidden="true">
@@ -529,11 +454,9 @@
           </div>
         </div>
         <h2 class="step-title">Hỏi đáp với Owlly AI</h2>
-        <ul class="bullet-list">
-          <li><span class="b-chk blue">✓</span><span>Sinh viên đặt câu hỏi trực tiếp theo học phần.</span></li>
-          <li><span class="b-chk blue">✓</span><span>Nhận câu trả lời kèm số trang hoặc mốc thời gian video.</span></li>
-        </ul>
-        <div class="key-tags"><span class="key-tag">Trích dẫn trang · Video</span></div>
+        <p class="step-body">
+          Sinh viên đặt câu hỏi, nhận câu trả lời có trích dẫn trang tài liệu hoặc mốc thời gian video.
+        </p>
       </article>
 
       <div class="flow-arrow" aria-hidden="true">
@@ -553,11 +476,9 @@
           </div>
         </div>
         <h2 class="step-title">Luyện tập và đánh giá</h2>
-        <ul class="bullet-list">
-          <li><span class="b-chk amber">✓</span><span>Tạo Mini-Quiz tự động bám sát nội dung bài học.</span></li>
-          <li><span class="b-chk amber">✓</span><span>Trả lời câu hỏi và theo dõi kết quả Practice Mastery.</span></li>
-        </ul>
-        <div class="key-tags"><span class="key-tag amber">Mini-Quiz · Mastery</span></div>
+        <p class="step-body">
+          Tạo Mini-Quiz, trả lời câu hỏi và xem kết quả Practice Mastery.
+        </p>
       </article>
     </section>
 

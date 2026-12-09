@@ -337,85 +337,6 @@
       letter-spacing: 0.04em;
     }
   </style>
-<style id="presentation-scale-upgrade">
-
-    /* === Presentation Scale Upgrade (1920x1080 Projector-Ready) === */
-    .slide { padding: 40px 60px 34px 60px !important; }
-    .eyebrow { font-size: 19px !important; }
-    .main-title { font-size: 58px !important; line-height: 1.12 !important; }
-    .subtitle { font-size: 25px !important; line-height: 1.4 !important; }
-    .footer-bar { padding-top: 16px !important; }
-    .footer-brand, .footer-page { font-size: 19px !important; }
-    .footer-avatar { width: 34px !important; height: 34px !important; }
-
-    .key-tags {
-      margin-top: auto;
-      padding-top: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .key-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 9999px;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.01em;
-      background: #EFF4FF;
-      color: #1D4ED8;
-      border: 1px solid #DBEAFE;
-    }
-    .key-tag.amber { background: #FEF3C7; color: #92400E; border-color: #FDE68A; }
-    .key-tag.coral { background: #FEF2F2; color: #B91C1C; border-color: #FECACA; }
-    .key-tag.emerald { background: #ECFDF5; color: #047857; border-color: #A7F3D0; }
-    .key-tag.indigo { background: #EEF2FF; color: #3730A3; border-color: #C7D2FE; }
-
-
-    .cards-grid { gap: 22px !important; }
-    .feature-card { padding: 26px 26px 24px !important; display: flex; flex-direction: column; }
-    .num-badge { font-size: 18px !important; padding: 6px 14px !important; }
-    .core-pill { font-size: 15px !important; padding: 6px 13px !important; }
-    .mascot-stage { height: 220px !important; }
-    .mascot-circle-bg { width: 196px !important; height: 196px !important; }
-    .mascot-img { width: 174px !important; height: 174px !important; object-fit: contain !important; }
-    .card-title { font-size: 28px !important; line-height: 1.24 !important; }
-    .card-body { font-size: 21px !important; line-height: 1.45 !important; }
-    .key-tag { font-size: 15px !important; padding: 6px 12px !important; }
-    
-
-    /* Phương án 3 upgrade — Slide 3 */
-    .cards-grid { gap: 20px !important; flex: 1 !important; margin: 18px 0 !important; }
-    .feature-card { padding: 22px 24px 20px !important; display: flex !important; flex-direction: column !important; }
-    .mascot-stage { height: 215px !important; margin-bottom: 16px !important; }
-    .mascot-circle-bg { width: 194px !important; height: 194px !important; }
-    .mascot-img { width: 176px !important; height: 176px !important; object-fit: contain !important; }
-    .card-title { font-size: 29px !important; line-height: 1.22 !important; margin-bottom: 14px !important; }
-    .bullet-list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 14px; }
-    .bullet-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 22px; line-height: 1.38; color: #334155; font-weight: 500; }
-    .b-chk { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; margin-top: 3px; }
-    .b-chk.emerald { background: #D1FAE5; color: #047857; }
-    .b-chk.blue { background: #DBEAFE; color: #1D4ED8; }
-    .b-chk.amber { background: #FEF3C7; color: #B45309; }
-    .b-chk.indigo { background: #E0E7FF; color: #3730A3; }
-    .key-tags { margin-top: auto !important; padding-top: 10px !important; }
-    .key-tag { font-size: 16px !important; padding: 7px 14px !important; }
-    .eco-bar {
-      position: relative; z-index: 2;
-      background: #19335E; color: #FFFFFF; border-radius: 16px;
-      padding: 18px 28px; display: flex; align-items: center; gap: 20px;
-      box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.25);
-    }
-    .eco-badge {
-      background: #F59E0B; color: #0F172A; font-size: 16px; font-weight: 800;
-      padding: 7px 16px; border-radius: 10px; white-space: nowrap; letter-spacing: 0.04em;
-    }
-    .eco-flow { font-size: 22px; font-weight: 600; color: #F1F5F9; display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .eco-arrow { color: #60A5FA; font-weight: 800; }
-
-  </style>
 </head>
 <body>
   <main class="slide">
@@ -444,12 +365,9 @@
           </div>
         </div>
         <h2 class="card-title">Smart Knowledge Hub</h2>
-        <ul class="bullet-list">
-          <li><span class="b-chk emerald">✓</span><span>Số hóa học liệu đa định dạng (PDF, Slide, Word, Video).</span></li>
-          <li><span class="b-chk emerald">✓</span><span>Tự động bóc tách, chuẩn hóa nội dung học thuật.</span></li>
-          <li><span class="b-chk emerald">✓</span><span>Kiểm duyệt HITL trước khi đưa vào kho tri thức AI.</span></li>
-        </ul>
-        <div class="key-tags"><span class="key-tag emerald">PDF · Slide · Video</span><span class="key-tag emerald">HITL</span></div>
+        <p class="card-body">
+          Số hóa học liệu đa định dạng, tự động bóc tách nội dung và kiểm duyệt HITL trước khi đưa vào kho tri thức AI.
+        </p>
       </article>
 
       <!-- Column 2 (Core Feature Highlight) -->
@@ -467,12 +385,9 @@
           </div>
         </div>
         <h2 class="card-title">Owlly AI – Trợ giảng học thuật</h2>
-        <ul class="bullet-list">
-          <li><span class="b-chk blue">✓</span><span>Hỏi đáp chuẩn xác dựa trên công nghệ RAG.</span></li>
-          <li><span class="b-chk blue">✓</span><span>Trích dẫn rõ số trang tài liệu hoặc mốc thời gian video.</span></li>
-          <li><span class="b-chk blue">✓</span><span>Socratic Mode gợi mở tư duy, không giải hộ bài tập.</span></li>
-        </ul>
-        <div class="key-tags"><span class="key-tag">RAG + Trích dẫn</span><span class="key-tag">Socratic Mode</span></div>
+        <p class="card-body">
+          Hỏi đáp dựa trên RAG, trích dẫn chính xác số trang hoặc mốc thời gian video; sử dụng Socratic Mode để gợi mở thay vì giải hộ bài tập.
+        </p>
       </article>
 
       <!-- Column 3 -->
@@ -486,12 +401,9 @@
           </div>
         </div>
         <h2 class="card-title">Active Learning</h2>
-        <ul class="bullet-list">
-          <li><span class="b-chk amber">✓</span><span>Tự động tạo Study Notes tóm tắt trọng tâm.</span></li>
-          <li><span class="b-chk amber">✓</span><span>Chèn Video Checkpoints kiểm tra ngay khi xem bài giảng.</span></li>
-          <li><span class="b-chk amber">✓</span><span>Sinh Mini-Quiz giúp sinh viên chủ động đánh giá hiểu bài.</span></li>
-        </ul>
-        <div class="key-tags"><span class="key-tag amber">Study Notes</span><span class="key-tag amber">Mini-Quiz</span></div>
+        <p class="card-body">
+          Tự động tạo Study Notes, Video Checkpoints và Mini-Quiz giúp sinh viên chủ động học và đánh giá kiến thức.
+        </p>
       </article>
 
       <!-- Column 4 -->
@@ -505,28 +417,11 @@
           </div>
         </div>
         <h2 class="card-title">Community Hub</h2>
-        <ul class="bullet-list">
-          <li><span class="b-chk indigo">✓</span><span>Chia sẻ tài liệu và kinh nghiệm học tập theo môn.</span></li>
-          <li><span class="b-chk indigo">✓</span><span>Đăng hướng dẫn gợi mở giải bài chất lượng cao.</span></li>
-          <li><span class="b-chk indigo">✓</span><span>Cùng xây dựng lộ trình ôn thi cộng đồng hiệu quả.</span></li>
-        </ul>
-        <div class="key-tags"><span class="key-tag indigo">Chia sẻ tri thức</span><span class="key-tag indigo">Lộ trình ôn thi</span></div>
+        <p class="card-body">
+          Chia sẻ tài liệu, kinh nghiệm học tập, hướng dẫn gợi mở và xây dựng lộ trình ôn thi cộng đồng.
+        </p>
       </article>
     </section>
-
-    <!-- Bottom Ecosystem Callout Bar -->
-    <div class="eco-bar">
-      <span class="eco-badge">HỆ SINH THÁI KHÉP KÍN</span>
-      <div class="eco-flow">
-        <span>Học liệu chuẩn hóa (HITL)</span>
-        <span class="eco-arrow">→</span>
-        <span>Trợ giảng có trích dẫn (RAG)</span>
-        <span class="eco-arrow">→</span>
-        <span>Tự học chủ động</span>
-        <span class="eco-arrow">→</span>
-        <span>Cộng đồng đồng hành</span>
-      </div>
-    </div>
 
     <!-- Minimal Footer -->
     <footer class="footer-bar">
