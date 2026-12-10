@@ -1,10 +1,11 @@
 <!DOCTYPE html><html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
-  <title>Owlly · ScholarHub AI — Công nghệ sử dụng (1/2)</title>
+  <title>Owlly · ScholarHub AI — Công nghệ sử dụng</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400..600,0..1,0" rel="stylesheet">
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -24,213 +25,464 @@
     }
 
     .slide {
+      position: relative;
       width: 1920px;
       height: 1080px;
-      padding: 28px;
       background-color: #F8F9FF;
-      display: flex;
-      align-items: stretch;
-      justify-content: center;
-    }
-
-    /* Outer rounded container frame in academic slate-navy blue (#3F5B94) */
-    .navy-frame {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      background-color: #3F5B94;
-      border-radius: 24px;
-      padding: 48px 56px 56px 56px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 24px 56px -18px rgba(15, 23, 42, 0.22);
+      padding: 46px 88px 34px 88px;
       overflow: hidden;
     }
 
-    /* Top Header */
-    .frame-header {
+    .bg-glow-top-right {
+      position: absolute;
+      top: -200px;
+      right: -120px;
+      width: 860px;
+      height: 860px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.08) 0%, rgba(239, 244, 255, 0.04) 55%, rgba(248, 249, 255, 0) 75%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .bg-glow-bottom-left {
+      position: absolute;
+      bottom: -220px;
+      left: -120px;
+      width: 760px;
+      height: 760px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.055) 0%, rgba(37, 99, 235, 0.03) 45%, rgba(248, 249, 255, 0) 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Header */
+    .header-row {
       position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .header-left {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .eyebrow {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #2563EB;
+    }
+
+    .main-title {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.026em;
+      color: #0F172A;
+    }
+
+    .title-blue { color: #2563EB; }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid #DBEAFE;
+      color: #1D4ED8;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px -10px rgba(37, 99, 235, 0.18);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-pill .material-symbols-outlined {
+      font-size: 22px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* 4 Horizontal Tech Stack Layers */
+    .stack-list {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .stack-row {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 22px 30px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      align-items: center;
+      gap: 32px;
+      box-shadow: 0 10px 26px -12px rgba(15, 23, 42, 0.06);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stack-row.featured {
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 55%);
+      border: 2px solid #2563EB;
+      box-shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.2);
+    }
+
+    .layer-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding-right: 24px;
+      border-right: 1.5px solid #E2E8F0;
+    }
+
+    .layer-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 38px;
-      min-height: 64px;
+      flex-shrink: 0;
     }
 
-    .header-title {
-      font-size: 54px;
-      font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      color: #FFFFFF;
-      text-align: center;
+    .layer-icon .material-symbols-outlined {
+      font-size: 30px;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 30;
     }
 
-    .top-right-meta {
-      position: absolute;
-      right: 0;
-      top: 50%;
-      transform: translateY(-50%);
+    .li-sky     { background: #E0F2FE; color: #0284C7; }
+    .li-emerald { background: #ECFDF5; color: #059669; }
+    .li-blue    { background: #2563EB; color: #FFFFFF; }
+    .li-indigo  { background: #EEF2FF; color: #4338CA; }
+
+    .layer-meta {
       display: flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .layer-num {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #64748B;
+    }
+
+    .stack-row.featured .layer-num { color: #2563EB; }
+
+    .layer-name {
+      font-size: 27px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+
+    .layer-right {
+      display: flex;
+      flex-direction: column;
       gap: 12px;
     }
 
-    .page-pill {
-      background-color: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #FFFFFF;
-      font-size: 16px;
-      font-weight: 700;
-      font-variant-numeric: tabular-nums;
-      padding: 8px 18px;
-      border-radius: 9999px;
-      letter-spacing: 0.04em;
+    .pills-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
     }
 
-    .owlly-badge {
-      width: 44px;
-      height: 44px;
+    .tech-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      color: #0F172A;
+      font-size: 20px;
+      font-weight: 800;
+      padding: 9px 19px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tech-pill .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dot-sky     { background: #0284C7; }
+    .dot-emerald { background: #10B981; }
+    .dot-blue    { background: #2563EB; }
+    .dot-indigo  { background: #4F46E5; }
+
+    .stack-row.featured .tech-pill {
+      background: #FFFFFF;
+      border-color: #93C5FD;
+      color: #1E3A8A;
+    }
+
+    .layer-desc {
+      font-size: 21.5px;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    /* Bottom Summary Bar */
+    .summary-bar {
+      position: relative;
+      z-index: 2;
+      background: #19335E;
+      border-radius: 16px;
+      padding: 18px 34px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 34px -10px rgba(25, 51, 94, 0.28);
+    }
+
+    .sum-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #FFFFFF;
+      font-size: 21.5px;
+      font-weight: 700;
+    }
+
+    .sum-item:not(:last-child) {
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .sum-num {
+      background: #F59E0B;
+      color: #0F172A;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sum-num.green {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    /* Minimal Footer */
+    .footer-bar {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid #E6E9F4;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 600;
+      color: #434655;
+    }
+
+    .footer-avatar {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background-color: #FFFFFF;
-      border: 2px solid rgba(255, 255, 255, 0.5);
+      border: 1.5px solid #DCE7FE;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 2px;
-      box-shadow: 0 6px 16px -4px rgba(15, 23, 42, 0.25);
     }
 
-    .owlly-badge img {
+    .footer-avatar img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
     }
 
-    /* 2 Large Equal-Width Pure White Rounded Cards */
-    .cards-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 40px;
-      flex: 1;
-      min-height: 0;
-    }
-
-    .tech-card {
-      background-color: #FFFFFF;
-      border-radius: 20px;
-      padding: 28px 32px 36px 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.22);
-      overflow: hidden;
-    }
-
-    /* Top 60% Banner */
-    .card-banner {
-      width: 100%;
-      height: 60%;
-      border-radius: 14px;
-      overflow: hidden;
-      flex-shrink: 0;
-      background-color: #0B1120;
-    }
-
-    .card-banner.teal-bg {
-      background-color: #008F82;
-    }
-
-    .card-banner img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    /* Bottom 40% Text Content */
-    .card-text-area {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 28px 24px 8px 24px;
-      gap: 18px;
-    }
-
-    .card-heading {
-      font-size: 36px;
-      font-weight: 800;
-      line-height: 1.22;
-      letter-spacing: -0.022em;
-      color: #0F172A;
-    }
-
-    .card-body {
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.56;
-      color: #334155;
-      max-width: 680px;
+    .footer-page {
+      font-size: 18px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: #64748B;
+      letter-spacing: 0.04em;
     }
   </style>
-<style id="font-size-upgrade">
-    .header-title { font-size: 58px !important; }
-    .page-pill { font-size: 19px !important; }
-    .card-heading { font-size: 42px !important; }
-    .card-body { font-size: 27px !important; line-height: 1.48 !important; }
-      </style>
 </head>
 <body>
   <main class="slide">
-    <div class="navy-frame">
-      <!-- Top Centered Bold White Header -->
-      <header class="frame-header">
-        <h1 class="header-title">Công nghệ sử dụng</h1>
+    <div class="bg-glow-top-right"></div>
+    <div class="bg-glow-bottom-left"></div>
 
-        <div class="top-right-meta">
-          <span class="page-pill">1 / 2</span>
-          <div class="owlly-badge" title="Owlly · ScholarHub AI">
-            <img src="../images/owl-avatar.png" alt="Owlly Avatar">
+    <!-- Header -->
+    <header class="header-row">
+      <div class="header-left">
+        <div class="eyebrow">06 · TECH STACK</div>
+        <h1 class="main-title">
+          Công nghệ thực tế <span class="title-blue">vận hành hệ thống Owlly</span>
+        </h1>
+      </div>
+      <div class="header-pill">
+        <span class="material-symbols-outlined">layers</span>
+        <span>4 lớp tách biệt · Sẵn sàng mở rộng</span>
+      </div>
+    </header>
+
+    <!-- 4 Clean Horizontal Tech Layers -->
+    <section class="stack-list" aria-label="4 lớp công nghệ cốt lõi">
+      <!-- Layer 1: Frontend -->
+      <article class="stack-row">
+        <div class="layer-left">
+          <div class="layer-icon li-sky">
+            <span class="material-symbols-outlined">web</span>
+          </div>
+          <div class="layer-meta">
+            <div class="layer-num">Lớp 01 · Client</div>
+            <h2 class="layer-name">Frontend UI</h2>
           </div>
         </div>
-      </header>
+        <div class="layer-right">
+          <div class="pills-row">
+            <span class="tech-pill"><span class="dot dot-sky"></span>Next.js 16 (App Router)</span>
+            <span class="tech-pill"><span class="dot dot-sky"></span>React 19</span>
+            <span class="tech-pill"><span class="dot dot-sky"></span>TypeScript</span>
+            <span class="tech-pill"><span class="dot dot-sky"></span>Tailwind CSS</span>
+            <span class="tech-pill"><span class="dot dot-sky"></span>KaTeX</span>
+          </div>
+          <p class="layer-desc">Xem PDF &amp; Video song song hỏi đáp AI streaming (SSE), hiển thị công thức toán chuẩn xác trên 23 trang theo vai trò.</p>
+        </div>
+      </article>
 
-      <!-- 2 Large Equal-Width Pure White Rounded Cards -->
-      <section class="cards-row">
-        <!-- Left White Card: Frontend -->
-        <article class="tech-card">
-          <div class="card-banner">
-            <img src="../images/tech-frontend.jpeg" alt="Web Development — React, TypeScript, Next.js">
+      <!-- Layer 2: Backend & Async -->
+      <article class="stack-row">
+        <div class="layer-left">
+          <div class="layer-icon li-emerald">
+            <span class="material-symbols-outlined">dns</span>
           </div>
-          <div class="card-text-area">
-            <h2 class="card-heading">Frontend (Client-side)</h2>
-            <p class="card-body">
-              Next.js, React và TypeScript: Xây dựng giao diện học tập tương tác, quản lý học liệu và chatbot AI, hỗ trợ hiển thị phản hồi theo thời gian thực.
-            </p>
+          <div class="layer-meta">
+            <div class="layer-num">Lớp 02 · Application</div>
+            <h2 class="layer-name">Backend &amp; Worker</h2>
           </div>
-        </article>
+        </div>
+        <div class="layer-right">
+          <div class="pills-row">
+            <span class="tech-pill"><span class="dot dot-emerald"></span>Python 3.11+</span>
+            <span class="tech-pill"><span class="dot dot-emerald"></span>FastAPI</span>
+            <span class="tech-pill"><span class="dot dot-emerald"></span>SQLAlchemy Async</span>
+            <span class="tech-pill"><span class="dot dot-emerald"></span>ARQ Worker</span>
+            <span class="tech-pill"><span class="dot dot-emerald"></span>JWT + RBAC</span>
+          </div>
+          <p class="layer-desc">Xác thực OTP/Argon2id, phân quyền 4 vai trò, quản lý phiên bản học liệu và xử lý nền PDF Vision / Video bất đồng bộ.</p>
+        </div>
+      </article>
 
-        <!-- Right White Card: Backend -->
-        <article class="tech-card">
-          <div class="card-banner teal-bg">
-            <img src="../images/tech-backend.jpeg" alt="Python and FastAPI">
+      <!-- Layer 3: AI Agent & Hybrid RAG (Highlighted) -->
+      <article class="stack-row featured">
+        <div class="layer-left">
+          <div class="layer-icon li-blue">
+            <span class="material-symbols-outlined">psychology</span>
           </div>
-          <div class="card-text-area">
-            <h2 class="card-heading">Backend (Server-side)</h2>
-            <p class="card-body">
-              Python + FastAPI: Xây dựng RESTful API, xử lý nghiệp vụ, quản lý người dùng, học liệu và điều phối các yêu cầu đến trợ giảng AI.
-            </p>
+          <div class="layer-meta">
+            <div class="layer-num">Lớp 03 · Trọng tâm AI</div>
+            <h2 class="layer-name">AI Agent &amp; RAG</h2>
           </div>
-        </article>
-      </section>
-    </div>
+        </div>
+        <div class="layer-right">
+          <div class="pills-row">
+            <span class="tech-pill"><span class="dot dot-blue"></span>LangGraph 1.x</span>
+            <span class="tech-pill"><span class="dot dot-blue"></span>OpenAI (gpt-4o / mini)</span>
+            <span class="tech-pill"><span class="dot dot-blue"></span>Cohere Rerank</span>
+            <span class="tech-pill"><span class="dot dot-blue"></span>Deepgram STT</span>
+            <span class="tech-pill"><span class="dot dot-blue"></span>LangSmith</span>
+          </div>
+          <p class="layer-desc">Tìm kiếm kết hợp (Dense + BM25 + Rerank), trích dẫn trang/giây, Socratic Mode chặn giải hộ đề thi và tự từ chối khi thiếu nguồn.</p>
+        </div>
+      </article>
+
+      <!-- Layer 4: Data & Storage -->
+      <article class="stack-row">
+        <div class="layer-left">
+          <div class="layer-icon li-indigo">
+            <span class="material-symbols-outlined">database</span>
+          </div>
+          <div class="layer-meta">
+            <div class="layer-num">Lớp 04 · Data &amp; Infra</div>
+            <h2 class="layer-name">Dữ liệu &amp; Lưu trữ</h2>
+          </div>
+        </div>
+        <div class="layer-right">
+          <div class="pills-row">
+            <span class="tech-pill"><span class="dot dot-indigo"></span>PostgreSQL 16</span>
+            <span class="tech-pill"><span class="dot dot-indigo"></span>Qdrant Vector DB</span>
+            <span class="tech-pill"><span class="dot dot-indigo"></span>Redis 7</span>
+            <span class="tech-pill"><span class="dot dot-indigo"></span>Cloudflare R2</span>
+            <span class="tech-pill"><span class="dot dot-indigo"></span>Docker Compose</span>
+          </div>
+          <p class="layer-desc">31 bảng quan hệ (20 migrations), 3 kho vector lọc theo phiên bản duyệt, hàng đợi/rate-limit trên Redis và lưu trữ file R2.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Bottom Proof Bar -->
+    <section class="summary-bar" aria-label="Thông số kỹ thuật thực tế">
+      <div class="sum-item">
+        <span class="sum-num green">7 Containers</span>
+        <span>Đóng gói trọn bộ bằng Docker Compose</span>
+      </div>
+      <div class="sum-item">
+        <span class="sum-num">85 Test Suites</span>
+        <span>Kiểm thử tự động &amp; CI/CD (ruff + pytest)</span>
+      </div>
+      <div class="sum-item">
+        <span class="sum-num green">100% Live</span>
+        <span>Chỉ dùng đúng công nghệ đang chạy thật</span>
+      </div>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="footer-bar">
+      <div class="footer-brand">
+        <div class="footer-avatar">
+          <img src="../images/owl-avatar.png" alt="Owlly Avatar">
+        </div>
+        <span>Owlly · ScholarHub AI</span>
+      </div>
+      <div class="footer-page">06 / 10</div>
+    </footer>
   </main>
-
-
 </body></html>

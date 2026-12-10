@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1920, initial-scale=1.0" />
-  <title>Owlly · ScholarHub AI — Tiến độ và kết quả hiện tại</title>
+  <title>Owlly · ScholarHub AI — Tiến độ sản phẩm &amp; Kiểm thử nội bộ</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet" />
@@ -30,7 +30,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 50px 72px 40px 72px;
+      padding: 46px 88px 34px 88px;
       overflow: hidden;
     }
 
@@ -59,13 +59,20 @@
     }
 
     /* Header */
-    .header-block {
+    .header-row {
       position: relative;
       z-index: 2;
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .header-left {
+      display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 26px;
     }
 
     .eyebrow {
@@ -77,29 +84,44 @@
     }
 
     .main-title {
-      font-size: 56px;
+      font-size: 48px;
       font-weight: 800;
-      line-height: 1.12;
-      letter-spacing: -0.028em;
+      line-height: 1.14;
+      letter-spacing: -0.026em;
       color: #0F172A;
     }
 
-    .subtitle {
-      font-size: 24px;
-      font-weight: 500;
-      line-height: 1.4;
-      color: #434655;
+    .title-blue { color: #2563EB; }
+
+    .header-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ECFDF5;
+      border: 1.5px solid #A7F3D0;
+      color: #047857;
+      font-size: 16.5px;
+      font-weight: 800;
+      padding: 11px 20px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    /* 2-Column Split: 44% Left / 56% Right */
+    .header-pill .material-symbols-outlined {
+      font-size: 21px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* 2-Column Split: 46% Left / 54% Right */
     .split-grid {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: 44% 1fr;
+      grid-template-columns: 46% 1fr;
       gap: 28px;
       flex: 1;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       min-height: 0;
     }
 
@@ -107,127 +129,115 @@
     .left-col {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      justify-content: space-between;
+      gap: 16px;
       min-height: 0;
     }
 
-    .col-section-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 25px;
-      font-weight: 800;
-      color: #0F172A;
-    }
-
-    .col-section-title .material-symbols-outlined {
-      font-size: 26px;
-      color: #10B981;
-      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
-    }
-
-    .milestones-list {
+    .progress-list {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      flex: 1;
-    }
-
-    .milestone-row {
-      flex: 1;
-      background: #FFFFFF;
-      border: 1px solid #E6E9F4;
-      border-radius: 15px;
-      padding: 16px 22px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 6px 20px -10px rgba(15, 23, 42, 0.06);
-    }
-
-    .milestone-left {
-      display: flex;
-      align-items: center;
       gap: 16px;
       flex: 1;
-      min-width: 0;
     }
 
-    .check-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #10B981;
-      color: #FFFFFF;
+    .progress-card {
+      flex: 1;
+      background: #FFFFFF;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      box-shadow: 0 8px 22px -12px rgba(15, 23, 42, 0.06);
+    }
+
+    .num-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: #EFF6FF;
+      border: 1.5px solid #BFDBFE;
+      color: #1D4ED8;
+      font-size: 20px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 6px 14px -4px rgba(16, 185, 129, 0.35);
     }
 
-    .check-circle .material-symbols-outlined {
-      font-size: 22px;
-      font-variation-settings: 'wght' 700;
-    }
-
-    .milestone-text {
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: #0F172A;
-    }
-
-    .done-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .num-badge.green {
       background: #ECFDF5;
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      color: #059669;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 6px 13px;
-      border-radius: 9999px;
-      white-space: nowrap;
-      flex-shrink: 0;
+      border-color: #A7F3D0;
+      color: #047857;
     }
 
-    .done-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #10B981;
-    }
-
-    .next-strip {
-      background: #FFFFFF;
-      border: 1px solid #DBEAFE;
-      border-left: 5px solid #2563EB;
-      border-radius: 14px;
-      padding: 16px 22px;
+    .card-copy {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .next-strip-title {
-      font-size: 17px;
+    .card-title {
+      font-size: 27px;
       font-weight: 800;
-      color: #004AC6;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      color: #0F172A;
+      line-height: 1.24;
     }
 
-    .next-strip-body {
-      font-size: 20px;
+    .card-desc {
+      font-size: 21.5px;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.46;
+    }
+
+    .card-desc strong {
+      color: #0F172A;
+      font-weight: 700;
+    }
+
+    .next-strip {
+      background: #19335E;
+      border-radius: 16px;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: #FFFFFF;
+      box-shadow: 0 12px 28px -10px rgba(25, 51, 94, 0.25);
+    }
+
+    .next-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: #F59E0B;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .next-icon .material-symbols-outlined {
+      font-size: 23px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .next-copy {
+      font-size: 20.5px;
       font-weight: 600;
       line-height: 1.4;
-      color: #334155;
+      color: #E2E8F0;
+    }
+
+    .next-copy strong {
+      color: #FDE68A;
+      font-weight: 800;
     }
 
     /* Right Column: Live Dashboard Showcase */
@@ -236,7 +246,7 @@
       border: 1.5px solid #93C5FD;
       border-top: 5px solid #2563EB;
       border-radius: 20px;
-      padding: 22px 26px 20px 26px;
+      padding: 22px 24px 20px 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -253,7 +263,7 @@
     }
 
     .showcase-title {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       color: #004AC6;
       letter-spacing: -0.015em;
@@ -291,7 +301,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.18);
+      box-shadow: 0 12px 28px -10px rgba(15, 23, 42, 0.16);
     }
 
     .screenshot-frame img {
@@ -303,31 +313,32 @@
     }
 
     .showcase-highlights {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
     }
 
     .hl-chip {
-      flex: 1;
       background: #FFFFFF;
       border: 1px solid #DCE7FE;
       border-radius: 12px;
-      padding: 10px 14px;
+      padding: 11px 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-size: 16px;
+      gap: 6px;
+      font-size: 16.5px;
       font-weight: 700;
       color: #0F172A;
+      text-align: center;
       white-space: nowrap;
     }
 
-    .hl-chip .val-blue { color: #2563EB; font-weight: 800; }
-    .hl-chip .val-emerald { color: #059669; font-weight: 800; }
+    .hl-chip .material-symbols-outlined {
+      font-size: 19px;
+      color: #2563EB;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+    }
 
     /* Footer */
     .footer-bar {
@@ -336,7 +347,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 16px;
+      padding-top: 14px;
       border-top: 1px solid #E6E9F4;
     }
 
@@ -344,14 +355,14 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 600;
       color: #434655;
     }
 
     .footer-avatar {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: #FFFFFF;
       border: 1.5px solid #DCE7FE;
@@ -365,7 +376,7 @@
     .footer-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
 
     .footer-page {
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
       color: #64748B;
       font-variant-numeric: tabular-nums;
@@ -379,75 +390,72 @@
     <div class="bg-glow-left"></div>
 
     <!-- Header -->
-    <header class="header-block">
-      <div class="eyebrow">07 · TRACTION</div>
-      <h1 class="main-title">Tiến độ và kết quả hiện tại</h1>
-      <p class="subtitle">
-        Owlly đã triển khai hoàn chỉnh các chức năng cốt lõi cùng hệ thống giám sát chi phí AI thực tế.
-      </p>
+    <header class="header-row">
+      <div class="header-left">
+        <div class="eyebrow">07 · TRACTION</div>
+        <h1 class="main-title">
+          Tiến độ sản phẩm &amp; <span class="title-blue">Kiểm thử nội bộ</span>
+        </h1>
+      </div>
+      <div class="header-pill">
+        <span class="material-symbols-outlined">verified</span>
+        <span>Sẵn sàng thí điểm thực tế</span>
+      </div>
     </header>
 
     <!-- Main Split -->
     <section class="split-grid">
-      <!-- Left: Completed Milestones + Next Direction -->
+      <!-- Left: 3 Grounded Progress Milestones -->
       <div class="left-col">
-        <div class="col-section-title">
-          <span class="material-symbols-outlined">task_alt</span>
-          <span>Các hạng mục đã được xây dựng</span>
-        </div>
-
-        <div class="milestones-list">
-          <article class="milestone-row">
-            <div class="milestone-left">
-              <div class="check-circle"><span class="material-symbols-outlined">check</span></div>
-              <div class="milestone-text">Hệ thống quản lý học liệu đa định dạng và kiểm duyệt HITL.</div>
+        <div class="progress-list">
+          <article class="progress-card">
+            <div class="num-badge green">01</div>
+            <div class="card-copy">
+              <h2 class="card-title">Sản phẩm đã triển khai chạy thật</h2>
+              <p class="card-desc">
+                Hoàn thiện trọn luồng từ duyệt học liệu HITL, hỏi đáp AI, tự luyện đến cộng đồng và phân quyền 4 vai trò.
+              </p>
             </div>
-            <span class="done-pill"><span class="done-dot"></span>Đã hoàn thiện</span>
           </article>
 
-          <article class="milestone-row">
-            <div class="milestone-left">
-              <div class="check-circle"><span class="material-symbols-outlined">check</span></div>
-              <div class="milestone-text">Trợ giảng Owlly AI tích hợp RAG và Socratic Mode.</div>
+          <article class="progress-card">
+            <div class="num-badge">02</div>
+            <div class="card-copy">
+              <h2 class="card-title">Đã kiểm thử nội bộ trên môn Giải tích I</h2>
+              <p class="card-desc">
+                Thử nghiệm trên bộ tài liệu thật (5 chương PDF &amp; video bài giảng), rà soát trích dẫn, chặn giải hộ và xử lý <strong>7 góp ý thực tế</strong> khi dùng thử.
+              </p>
             </div>
-            <span class="done-pill"><span class="done-dot"></span>Đã hoàn thiện</span>
           </article>
 
-          <article class="milestone-row">
-            <div class="milestone-left">
-              <div class="check-circle"><span class="material-symbols-outlined">check</span></div>
-              <div class="milestone-text">Ghi chú ôn tập, Điểm kiểm tra video và Bài trắc nghiệm ngắn.</div>
+          <article class="progress-card">
+            <div class="num-badge">03</div>
+            <div class="card-copy">
+              <h2 class="card-title">Kiểm soát chi phí AI ngay từ đầu</h2>
+              <p class="card-desc">
+                Tích hợp bộ lọc nhanh (Fast-Path) và lưu câu trả lời chuẩn (Cache) để giảm lượt gọi LLM, đi kèm bảng theo dõi ngân sách theo thời gian thực.
+              </p>
             </div>
-            <span class="done-pill"><span class="done-dot"></span>Đã hoàn thiện</span>
-          </article>
-
-          <article class="milestone-row">
-            <div class="milestone-left">
-              <div class="check-circle"><span class="material-symbols-outlined">check</span></div>
-              <div class="milestone-text">Cộng đồng học tập và hệ thống phân quyền RBAC.</div>
-            </div>
-            <span class="done-pill"><span class="done-dot"></span>Đã hoàn thiện</span>
           </article>
         </div>
 
         <div class="next-strip">
-          <div class="next-strip-title">
-            <span class="material-symbols-outlined" style="font-size:20px;">trending_up</span>
-            <span>Định hướng tiếp theo</span>
+          <div class="next-icon">
+            <span class="material-symbols-outlined">trending_up</span>
           </div>
-          <div class="next-strip-body">
-            Kiểm thử thực tế với học viên &amp; giảng viên · Thu thập phản hồi · Đo lường hiệu quả học tập.
+          <div class="next-copy">
+            <strong>Bước tiếp theo:</strong> Triển khai thí điểm với học viên &amp; tổ chức đào tạo thật để đo hiệu quả học tập thực tế.
           </div>
         </div>
       </div>
 
-      <!-- Right: Real Live Usage Dashboard Screenshot -->
+      <!-- Right: Live Cost Governance Dashboard -->
       <aside class="showcase-card">
         <div class="showcase-head">
           <div class="showcase-title">Giám sát Chi phí &amp; Vận hành AI</div>
           <span class="live-pill">
             <span class="live-dot"></span>
-            <span>app-t080.owlly.io.vn</span>
+            <span>c5-app-t080.owlly.io.vn</span>
           </span>
         </div>
 
@@ -456,9 +464,18 @@
         </div>
 
         <div class="showcase-highlights">
-          <div class="hl-chip">Tổng chi phí 30 ngày: <span class="val-blue">$0.47</span></div>
-          <div class="hl-chip">Tiết kiệm Cache &amp; Fast-Path: <span class="val-emerald">71.4%</span></div>
-          <div class="hl-chip">Giám sát theo <span class="val-blue">Tác vụ &amp; Model</span></div>
+          <div class="hl-chip">
+            <span class="material-symbols-outlined">monitoring</span>
+            <span>Theo Tác vụ &amp; Model</span>
+          </div>
+          <div class="hl-chip">
+            <span class="material-symbols-outlined">shield</span>
+            <span>Hạn mức ngân sách</span>
+          </div>
+          <div class="hl-chip">
+            <span class="material-symbols-outlined">bolt</span>
+            <span>Tối ưu Cache &amp; Fast-Path</span>
+          </div>
         </div>
       </aside>
     </section>
@@ -471,7 +488,7 @@
         </div>
         <span>Owlly · ScholarHub AI</span>
       </div>
-      <div class="footer-page">08 / 11</div>
+      <div class="footer-page">07 / 10</div>
     </footer>
   </main>
 </body>

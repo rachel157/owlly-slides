@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head>
+﻿<!DOCTYPE html><html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
   <title>Owlly · ScholarHub AI — Vấn đề cần giải quyết</title>
@@ -32,11 +32,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 60px 96px 48px 96px;
+      padding: 42px 88px 32px 88px;
       overflow: hidden;
     }
 
-    /* Subtle ambient background glow */
+    /* Ambient Glows */
     .bg-glow-top-right {
       position: absolute;
       top: -180px;
@@ -63,7 +63,7 @@
       border-radius: 50%;
       background: radial-gradient(
         circle at 50% 50%,
-        rgba(220, 38, 38, 0.035) 0%,
+        rgba(220, 38, 38, 0.045) 0%,
         rgba(245, 158, 11, 0.03) 40%,
         rgba(248, 249, 255, 0) 72%
       );
@@ -71,256 +71,534 @@
       z-index: 0;
     }
 
-    /* Top Header Row */
+    /* Header */
     .header-row {
       position: relative;
       z-index: 2;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
       gap: 32px;
-      margin-bottom: 32px;
+      margin-bottom: 18px;
     }
 
     .header-left {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
+      max-width: 1460px;
     }
 
     .eyebrow {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 16px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #2563EB;
     }
 
-    .eyebrow-line {
-      width: 28px;
-      height: 2.5px;
-      border-radius: 9999px;
-      background-color: #2563EB;
-    }
-
     .main-title {
-      font-size: 52px;
+      font-size: 38px;
       font-weight: 800;
-      line-height: 1.15;
-      letter-spacing: -0.028em;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
       color: #0F172A;
     }
 
-    /* Compact Mascot Badge Card on Top Right */
-    .mascot-badge-card {
+    .title-accent {
+      color: #DC2626;
+    }
+
+    .mascot-chip {
       display: flex;
       align-items: center;
-      gap: 18px;
-      background-color: #FFFFFF;
+      gap: 14px;
+      background: #FFFFFF;
       border: 1px solid #E6E9F4;
-      border-radius: 20px;
-      padding: 12px 24px 12px 14px;
-      box-shadow:
-        0 10px 28px -8px rgba(15, 23, 42, 0.06),
-        0 4px 12px -4px rgba(37, 99, 235, 0.05);
+      border-radius: 18px;
+      padding: 10px 20px 10px 12px;
+      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
       flex-shrink: 0;
     }
 
-    .mascot-thumb-wrap {
-      width: 96px;
-      height: 96px;
-      border-radius: 16px;
-      background-color: #FFFFFF;
-      border: 1px solid #EFF4FF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      flex-shrink: 0;
-    }
-
-    .mascot-thumb {
-      width: 92px;
-      height: 92px;
+    .mascot-chip img {
+      width: 68px;
+      height: 68px;
       object-fit: contain;
       display: block;
     }
 
-    .mascot-badge-meta {
+    .mascot-chip-meta {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
     }
 
-    .mascot-badge-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+    .mascot-chip-tag {
       font-size: 13px;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #B45309;
+      letter-spacing: 0.08em;
+      color: #DC2626;
     }
 
-    .mascot-badge-tag .material-symbols-outlined {
+    .mascot-chip-text {
       font-size: 16px;
-      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
-    }
-
-    .mascot-badge-text {
-      font-size: 17px;
       font-weight: 700;
       color: #0F172A;
-      line-height: 1.3;
-      max-width: 210px;
+      line-height: 1.25;
+      max-width: 170px;
     }
 
-    /* Main 2x2 Grid */
-    .problem-grid {
+    /* Compact 3-Metric Strip */
+    .stats-strip {
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(2, minmax(0, 1fr));
-      gap: 24px;
-      flex: 1;
-      margin-bottom: 28px;
+      grid-template-columns: 1fr 1fr 1.35fr;
+      gap: 18px;
+      margin-bottom: 20px;
     }
 
-    .problem-card {
-      background-color: #FFFFFF;
+    .stat-pill {
+      background: #FFFFFF;
       border: 1px solid #E6E9F4;
-      border-radius: 16px;
-      padding: 36px 40px;
+      border-radius: 14px;
+      padding: 14px 24px;
       display: flex;
-      align-items: flex-start;
-      gap: 28px;
-      box-shadow:
-        0 10px 30px -10px rgba(15, 23, 42, 0.05),
-        0 2px 8px -2px rgba(15, 23, 42, 0.02);
-      position: relative;
-      overflow: hidden;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 6px 18px -8px rgba(15, 23, 42, 0.05);
     }
 
-    .card-icon-box {
-      width: 64px;
-      height: 64px;
+    .stat-num {
+      font-size: 38px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .stat-num.blue { color: #2563EB; }
+    .stat-num.red { color: #DC2626; }
+    .stat-num.amber { color: #B45309; font-size: 32px; }
+
+    .stat-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 19px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.3;
+    }
+
+    .stat-source {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #64748B;
+    }
+
+    /* Main Broken Flow Diagram Stage */
+    .diagram-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      min-height: 0;
+      background-color: #FFFFFF;
+      background-image: radial-gradient(#DCE3F2 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      border: 1.5px solid #E2E8F5;
+      border-radius: 22px;
+      padding: 20px 30px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.07);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .diagram-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .diagram-caption {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #475569;
+    }
+
+    .diagram-caption .dot-live {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #DC2626;
+      box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.16);
+    }
+
+    .diagram-legend {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-line-active {
+      width: 26px;
+      height: 3.5px;
+      border-radius: 99px;
+      background: #2563EB;
+    }
+
+    .legend-line-broken {
+      width: 26px;
+      height: 0;
+      border-top: 3px dashed #DC2626;
+    }
+
+    /* 3-Row Flow Canvas */
+    .flow-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 420px 1fr 660px;
+      grid-template-rows: auto auto auto;
+      align-content: center;
+      row-gap: 20px;
+      column-gap: 0;
+      align-items: stretch;
+    }
+
+    /* Left Actor / Resource Nodes */
+    .actor-node {
+      background: #FFFFFF;
+      border: 1.5px solid #DCE3F2;
       border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 6px 16px -6px rgba(15, 23, 42, 0.06);
+      height: 100%;
+    }
+
+    .actor-node.student {
+      border-color: #93C5FD;
+      background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%);
+    }
+
+    .actor-node.muted {
+      border-style: dashed;
+      border-color: #CBD5E1;
+      background: #F8FAFC;
+    }
+
+    .node-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .card-icon-box .material-symbols-outlined {
-      font-size: 32px;
-      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 32;
+    .node-icon .material-symbols-outlined {
+      font-size: 28px;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 28;
     }
 
-    .icon-coral {
-      background-color: #FEF2F2;
-      color: #DC2626;
-      border: 1px solid rgba(220, 38, 38, 0.12);
-    }
+    .ni-amber { background: #FEF3C7; color: #B45309; }
+    .ni-blue  { background: #2563EB; color: #FFFFFF; }
+    .ni-slate { background: #E2E8F0; color: #475569; }
+    .ni-red   { background: #FEE2E2; color: #DC2626; }
 
-    .icon-amber {
-      background-color: #FEF3C7;
-      color: #B45309;
-      border: 1px solid rgba(180, 83, 9, 0.14);
-    }
-
-    .card-content {
+    .node-meta {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      flex: 1;
+      gap: 3px;
     }
 
-    .card-top-meta {
+    .node-title {
+      font-size: 23px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.22;
+    }
+
+    .node-sub {
+      font-size: 17.5px;
+      font-weight: 500;
+      color: #475569;
+      line-height: 1.36;
+    }
+
+    /* Middle Connectors */
+    .connector-cell {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 18px;
+      position: relative;
+      height: 100%;
+    }
+
+    .broken-track {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .dashed-seg {
+      flex: 1;
+      height: 0;
+      border-top: 3px dashed #FCA5A5;
+    }
+
+    .break-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+      color: #B91C1C;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px -4px rgba(220, 38, 38, 0.16);
+    }
+
+    .break-x {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #DC2626;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .active-track {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .solid-line {
+      flex: 1;
+      height: 4px;
+      background: linear-gradient(90deg, #2563EB 0%, #DC2626 100%);
+      border-radius: 99px;
+    }
+
+    .flow-pill {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      background: #2563EB;
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 800;
+      padding: 7px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .arrow-head {
+      width: 0;
+      height: 0;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-left: 14px solid #DC2626;
+      flex-shrink: 0;
+    }
+
+    /* Right Side — Consequences & External AI Box */
+    .right-break-card {
+      background: #FEF2F2;
+      border: 1.5px solid #FECACA;
+      border-radius: 16px;
+      padding: 15px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .right-break-card .rb-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #991B1B;
+      line-height: 1.25;
+      margin-bottom: 3px;
+    }
+
+    .right-break-card .rb-desc {
+      font-size: 17.5px;
+      font-weight: 500;
+      color: #7F1D1D;
+      line-height: 1.38;
+    }
+
+    /* Center-Right External AI Box */
+    .external-ai-box {
+      background: linear-gradient(135deg, #FFF5F5 0%, #FFFFFF 100%);
+      border: 2px solid #F87171;
+      border-radius: 18px;
+      padding: 16px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 10px 26px -10px rgba(220, 38, 38, 0.18);
+      height: 100%;
+      justify-content: center;
+    }
+
+    .ext-ai-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
     }
 
-    .card-number {
-      font-size: 14px;
+    .ext-ai-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 21.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
-      font-variant-numeric: tabular-nums;
-      padding: 4px 12px;
-      border-radius: 9999px;
-    }
-
-    .num-coral {
-      background-color: #FEF2F2;
-      color: #DC2626;
-    }
-
-    .num-amber {
-      background-color: #FEF3C7;
-      color: #B45309;
-    }
-
-    .card-title {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.25;
-      letter-spacing: -0.02em;
       color: #0F172A;
+      white-space: nowrap;
     }
 
-    .card-body {
-      font-size: 21px;
+    .ext-ai-title .material-symbols-outlined {
+      color: #DC2626;
+      font-size: 26px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 28;
+    }
+
+    .ext-ai-badge {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: #DC2626;
+      color: #FFFFFF;
+      padding: 5px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ext-ai-issues {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ext-issue {
+      background: #FFFFFF;
+      border: 1px solid #FECACA;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .ext-issue-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #B91C1C;
+      white-space: nowrap;
+    }
+
+    .ext-issue-body {
+      font-size: 16px;
       font-weight: 500;
-      line-height: 1.52;
-      color: #434655;
+      color: #475569;
+      line-height: 1.38;
     }
 
-    /* Bottom Full-Width Impact Callout Bar */
+    /* Bottom Callout Bar */
     .impact-bar {
       position: relative;
       z-index: 2;
       background-color: #19335E;
       border-radius: 16px;
-      padding: 24px 36px;
+      padding: 18px 32px;
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
       box-shadow: 0 14px 34px -10px rgba(25, 51, 94, 0.28);
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
-    .impact-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .impact-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
       background-color: #F59E0B;
       color: #0F172A;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 8px 18px;
-      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
     }
 
-    .impact-label .material-symbols-outlined {
-      font-size: 19px;
-      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+    .impact-icon .material-symbols-outlined {
+      font-size: 24px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
     }
 
     .impact-text {
-      font-size: 21px;
+      font-size: 24px;
       font-weight: 600;
-      line-height: 1.42;
+      line-height: 1.38;
       color: #FFFFFF;
       letter-spacing: -0.01em;
+    }
+
+    .impact-text strong {
+      color: #FDE68A;
+      font-weight: 800;
     }
 
     /* Minimal Footer */
@@ -330,7 +608,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 18px;
+      padding-top: 14px;
       border-top: 1px solid #E6E9F4;
     }
 
@@ -338,7 +616,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       color: #434655;
     }
@@ -364,25 +642,13 @@
     }
 
     .footer-page {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: #64748B;
       letter-spacing: 0.04em;
     }
   </style>
-<style id="font-size-upgrade">
-    .eyebrow { font-size: 18px !important; }
-    .main-title { font-size: 56px !important; }
-    .mascot-badge-tag { font-size: 15px !important; }
-    .mascot-badge-text { font-size: 19px !important; }
-    .card-title { font-size: 33px !important; }
-    .card-number { font-size: 17px !important; }
-    .card-body { font-size: 25px !important; line-height: 1.5 !important; }
-    .impact-label { font-size: 17px !important; }
-    .impact-text { font-size: 24px !important; line-height: 1.42 !important; }
-    .footer-brand, .footer-page { font-size: 19px !important; }
-      </style>
 </head>
 <body>
   <main class="slide">
@@ -392,101 +658,185 @@
     <!-- Top Header Row -->
     <header class="header-row">
       <div class="header-left">
-        <div class="eyebrow">
-          <span>02 · PROBLEM</span>
-        </div>
-        <h1 class="main-title">Học tập đại học đang gặp 4 vấn đề lớn</h1>
+        <div class="eyebrow">02 · PROBLEM</div>
+        <h1 class="main-title">
+          Học viên dùng AI mỗi ngày — nhưng tổ chức đào tạo
+          <span class="title-accent">không kiểm soát được</span><br>
+          AI đang dạy gì và dạy như thế nào
+        </h1>
       </div>
 
-      <div class="mascot-badge-card">
-        <div class="mascot-thumb-wrap">
-          <img src="../images/owl-scope.png" alt="Owlly bảo vệ tri thức" class="mascot-thumb">
-        </div>
-        <div class="mascot-badge-meta">
-          <div class="mascot-badge-tag">
-            <span class="material-symbols-outlined">shield</span>
-            <span>Góc nhìn học thuật</span>
-          </div>
-          <div class="mascot-badge-text">Bảo vệ chất lượng &amp; tính chính xác tri thức</div>
+      <div class="mascot-chip">
+        <img src="../images/owl-scope.png" alt="Owlly bảo vệ tri thức">
+        <div class="mascot-chip-meta">
+          <div class="mascot-chip-tag">Thực trạng đào tạo</div>
+          <div class="mascot-chip-text">4 điểm đứt gãy trong vòng lặp học tập</div>
         </div>
       </div>
     </header>
 
-    <!-- Main 2x2 Grid -->
-    <section class="problem-grid">
-      <!-- Card 1 -->
-      <article class="problem-card">
-        <div class="card-icon-box icon-amber">
-          <span class="material-symbols-outlined">folder_off</span>
+    <!-- 3 Hero Anchor Stats -->
+    <section class="stats-strip" aria-label="Số liệu thực trạng">
+      <div class="stat-pill">
+        <div class="stat-num blue">86%</div>
+        <div class="stat-copy">
+          <div class="stat-label">Sinh viên đại học đã dùng AI trong học tập</div>
+          <div class="stat-source">Digital Education Council · Global AI Student Survey</div>
         </div>
-        <div class="card-content">
-          <div class="card-top-meta">
-            <h2 class="card-title">Học liệu phân tán</h2>
-            <span class="card-number num-amber">01</span>
-          </div>
-          <p class="card-body">
-            Tài liệu PDF, Slide, Word, Video nằm ở nhiều nguồn khác nhau, khó quản lý và tra cứu tập trung.
-          </p>
-        </div>
-      </article>
+      </div>
 
-      <!-- Card 2 -->
-      <article class="problem-card">
-        <div class="card-icon-box icon-coral">
-          <span class="material-symbols-outlined">gpp_maybe</span>
+      <div class="stat-pill">
+        <div class="stat-num red">80%</div>
+        <div class="stat-copy">
+          <div class="stat-label">Đánh giá AI tại trường chưa đáp ứng kỳ vọng</div>
+          <div class="stat-source">Khoảng trống hạ tầng AI học thuật tại đại học</div>
         </div>
-        <div class="card-content">
-          <div class="card-top-meta">
-            <h2 class="card-title">AI thiếu độ tin cậy</h2>
-            <span class="card-number num-coral">02</span>
-          </div>
-          <p class="card-body">
-            Các công cụ AI thông thường có thể trả lời sai hoặc đưa thông tin không có nguồn kiểm chứng.
-          </p>
-        </div>
-      </article>
+      </div>
 
-      <!-- Card 3 -->
-      <article class="problem-card">
-        <div class="card-icon-box icon-amber">
-          <span class="material-symbols-outlined">visibility_off</span>
+      <div class="stat-pill">
+        <div class="stat-num amber">265+ trang</div>
+        <div class="stat-copy">
+          <div class="stat-label">&amp; hàng chục giờ video cho mỗi môn học</div>
+          <div class="stat-source">Nằm rải rác trong PDF/video, chưa sẵn sàng để AI tra cứu &amp; trích dẫn</div>
         </div>
-        <div class="card-content">
-          <div class="card-top-meta">
-            <h2 class="card-title">Học tập thụ động</h2>
-            <span class="card-number num-amber">03</span>
-          </div>
-          <p class="card-body">
-            Học viên chủ yếu đọc tài liệu, xem video, thiếu công cụ tương tác và đánh giá mức độ hiểu bài.
-          </p>
-        </div>
-      </article>
-
-      <!-- Card 4 -->
-      <article class="problem-card">
-        <div class="card-icon-box icon-coral">
-          <span class="material-symbols-outlined">warning</span>
-        </div>
-        <div class="card-content">
-          <div class="card-top-meta">
-            <h2 class="card-title">Nguy cơ gian lận học thuật</h2>
-            <span class="card-number num-coral">04</span>
-          </div>
-          <p class="card-body">
-            AI có thể giải trực tiếp bài tập, đề thi thay vì hướng dẫn người học tự tư duy.
-          </p>
-        </div>
-      </article>
+      </div>
     </section>
 
-    <!-- Bottom Full-Width Impact Callout Bar -->
-    <section class="impact-bar" aria-label="Hệ quả">
-      <div class="impact-label">
+    <!-- Broken Flow Diagram -->
+    <section class="diagram-stage" aria-label="Sơ đồ luồng học tập đang bị đứt gãy">
+      <div class="diagram-header">
+        <div class="diagram-caption">
+          <span class="dot-live"></span>
+          <span>Luồng học tập thực tế đang bị đứt gãy trong đào tạo hiện nay</span>
+        </div>
+        <div class="diagram-legend">
+          <span class="legend-item"><span class="legend-line-active"></span> Luồng người học đang đi</span>
+          <span class="legend-item"><span class="legend-line-broken"></span> Điểm đứt gãy kiểm soát</span>
+        </div>
+      </div>
+
+      <div class="flow-grid">
+        <!-- ROW 1: School Materials -> BROKEN -->
+        <div class="actor-node muted">
+          <div class="node-icon ni-amber">
+            <span class="material-symbols-outlined">library_books</span>
+          </div>
+          <div class="node-meta">
+            <div class="node-title">Kho học liệu đào tạo</div>
+            <div class="node-sub">PDF công thức toán, slide &amp; video</div>
+          </div>
+        </div>
+
+        <div class="connector-cell">
+          <div class="broken-track">
+            <span class="dashed-seg"></span>
+            <span class="break-badge">
+              <span class="break-x">✕</span>
+              <span>Bị bỏ lại phía sau</span>
+            </span>
+            <span class="dashed-seg"></span>
+          </div>
+        </div>
+
+        <div class="right-break-card">
+          <div class="node-icon ni-red">
+            <span class="material-symbols-outlined">folder_off</span>
+          </div>
+          <div>
+            <div class="rb-title">01 · Học liệu rời rạc, AI chưa đọc được</div>
+            <div class="rb-desc">File nằm nhiều nơi; chưa chuẩn hóa để tìm nhanh theo câu hỏi hay mốc thời gian.</div>
+          </div>
+        </div>
+
+        <!-- ROW 2: Student -> Direct to External AI -> 2 Critical Risks -->
+        <div class="actor-node student">
+          <div class="node-icon ni-blue">
+            <span class="material-symbols-outlined">school</span>
+          </div>
+          <div class="node-meta">
+            <div class="node-title">Học viên</div>
+            <div class="node-sub">Cần tra cứu nhanh, hỏi bài &amp; ôn thi mỗi ngày</div>
+          </div>
+        </div>
+
+        <div class="connector-cell">
+          <div class="active-track">
+            <span class="solid-line"></span>
+            <span class="flow-pill">
+              <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span>
+              Hỏi thẳng bên ngoài
+            </span>
+            <span class="arrow-head"></span>
+          </div>
+        </div>
+
+        <div class="external-ai-box">
+          <div class="ext-ai-top">
+            <div class="ext-ai-title">
+              <span class="material-symbols-outlined">public</span>
+              <span>AI tổng quát (ChatGPT, Gemini...)</span>
+            </div>
+            <span class="ext-ai-badge">Ngoài kiểm soát</span>
+          </div>
+          <div class="ext-ai-issues">
+            <div class="ext-issue">
+              <div class="ext-issue-head">
+                <span class="break-x" style="width:20px;height:20px;font-size:12px;">✕</span>
+                <span>02 · Dễ trả lời sai giáo trình</span>
+              </div>
+              <div class="ext-issue-body">Lấy dữ liệu mạng, không bám chuẩn môn học và không có trích dẫn trang/giây.</div>
+            </div>
+            <div class="ext-issue">
+              <div class="ext-issue-head">
+                <span class="break-x" style="width:20px;height:20px;font-size:12px;">✕</span>
+                <span>03 · Giải hộ bài tập &amp; đề thi</span>
+              </div>
+              <div class="ext-issue-body">Trả thẳng đáp án cuối — giảm tư duy tự học và dễ phát sinh gian lận.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROW 3: Lecturer -> BROKEN Visibility -->
+        <div class="actor-node muted">
+          <div class="node-icon ni-slate">
+            <span class="material-symbols-outlined">co_present</span>
+          </div>
+          <div class="node-meta">
+            <div class="node-title">Tổ chức đào tạo</div>
+            <div class="node-sub">Cần đảm bảo chất lượng đào tạo &amp; liêm chính</div>
+          </div>
+        </div>
+
+        <div class="connector-cell">
+          <div class="broken-track">
+            <span class="dashed-seg"></span>
+            <span class="break-badge">
+              <span class="break-x">✕</span>
+              <span>Mất dữ liệu theo dõi</span>
+            </span>
+            <span class="dashed-seg"></span>
+          </div>
+        </div>
+
+        <div class="right-break-card">
+          <div class="node-icon ni-red">
+            <span class="material-symbols-outlined">visibility_off</span>
+          </div>
+          <div>
+            <div class="rb-title">04 · Tổ chức đào tạo không biết lớp yếu ở đâu</div>
+            <div class="rb-desc">Câu hỏi của học viên nằm hết ở AI bên ngoài cho đến tận khi kiểm tra.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Callout Bar -->
+    <section class="impact-bar" aria-label="Kết luận">
+      <div class="impact-icon">
         <span class="material-symbols-outlined">bolt</span>
-        <span>HỆ QUẢ</span>
       </div>
       <p class="impact-text">
-        Học viên mất thời gian tìm kiếm, khó xác minh kiến thức và chưa khai thác hiệu quả nguồn học liệu của nhà trường.
+        Học viên và tổ chức đào tạo cần một nền tảng AI riêng — <strong>được kiểm duyệt nguồn học liệu, hướng dẫn thay vì giải hộ, và theo dõi được tiến độ học.</strong>
       </p>
     </section>
 
@@ -498,9 +848,7 @@
         </div>
         <span>Owlly · ScholarHub AI</span>
       </div>
-      <div class="footer-page">02 / 11</div>
+      <div class="footer-page">02 / 10</div>
     </footer>
   </main>
-
-
 </body></html>

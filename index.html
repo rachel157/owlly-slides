@@ -67,8 +67,8 @@
     .slide-frame {
       position: absolute;
       inset: 0;
-      width: 1920px;
-      height: 1080px;
+      width: 100%;
+      height: 100%;
       border: 0;
       opacity: 0;
       pointer-events: none;
@@ -354,7 +354,7 @@
     <button class="hud-btn" id="btnPrev" title="Slide trước (←)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
     </button>
-    <span class="hud-counter" id="hudCounter">01 / 11</span>
+    <span class="hud-counter" id="hudCounter">01 / 10</span>
     <button class="hud-btn" id="btnNext" title="Slide tiếp theo (→)">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
     </button>
@@ -374,7 +374,7 @@
   <section class="overview" id="overview" aria-label="Danh sách toàn bộ slide">
     <div class="overview-header">
       <div>
-        <h2>Owlly · ScholarHub AI — Danh sách 11 Slide</h2>
+        <h2>Owlly · ScholarHub AI — Danh sách 10 Slide</h2>
         <p>Chọn một slide bất kỳ để chuyển tới, hoặc nhấn Esc để đóng.</p>
       </div>
       <button class="hud-btn" id="btnCloseGrid" style="border-color: var(--border); padding: 0 14px;">
@@ -391,8 +391,7 @@
       { file: 'slides/slide-03.html', title: 'Giải pháp AI' },
       { file: 'slides/slide-04.html', title: 'Trình diễn sản phẩm' },
       { file: 'slides/slide-05.html', title: 'Kiến trúc hệ thống' },
-      { file: 'slides/slide-06.html', title: 'Công nghệ sử dụng (1/2)' },
-      { file: 'slides/slide-07.html', title: 'Công nghệ sử dụng (2/2)' },
+      { file: 'slides/slide-06.html', title: 'Công nghệ sử dụng' },
       { file: 'slides/slide-08.html', title: 'Tiến độ và kết quả hiện tại' },
       { file: 'slides/slide-09.html', title: 'Thị trường mục tiêu' },
       { file: 'slides/slide-10.html', title: 'Đội ngũ phát triển' },
@@ -429,12 +428,42 @@
       return iframe;
     });
 
+    const SUPPORTS_ZOOM = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('zoom', '1');
+    let currentScale = 1;
+
+    function applyFrameZoom(iframe, scale) {
+      try {
+        const doc = iframe.contentDocument;
+        if (!doc || !doc.documentElement) return;
+        doc.documentElement.style.width = '100%';
+        doc.documentElement.style.height = '100%';
+        doc.documentElement.style.zoom = '';
+        if (doc.body) {
+          doc.body.style.zoom = String(scale);
+          doc.body.style.webkitFontSmoothing = 'auto';
+          doc.body.style.textRendering = 'optimizeLegibility';
+        }
+      } catch (_) {}
+    }
+
     function fitStage() {
       const pad = document.fullscreenElement ? 0 : 28;
       const vw = Math.max(320, window.innerWidth - pad);
       const vh = Math.max(180, window.innerHeight - pad);
       const scale = Math.min(vw / 1920, vh / 1080);
-      shell.style.transform = `scale(${scale})`;
+      currentScale = scale;
+      if (SUPPORTS_ZOOM) {
+        shell.style.zoom = '';
+        shell.style.transform = '';
+        shell.style.width = `${Math.round(1920 * scale)}px`;
+        shell.style.height = `${Math.round(1080 * scale)}px`;
+        frames.forEach((f) => applyFrameZoom(f, scale));
+      } else {
+        shell.style.width = '1920px';
+        shell.style.height = '1080px';
+        shell.style.zoom = '';
+        shell.style.transform = `scale(${scale})`;
+      }
       if (gridBuilt && overview.classList.contains('open')) {
         scaleThumbnails();
       }
@@ -449,7 +478,16 @@
       current = clamped;
 
       frames.forEach((f, i) => {
-        f.classList.toggle('active', i === current);
+        const wasActive = f.classList.contains('active');
+        const isNowActive = i === current;
+        f.classList.toggle('active', isNowActive);
+        try {
+          if (isNowActive) {
+            f.contentWindow?.postMessage({ type: 'slide:enter', index: i }, '*');
+          } else if (wasActive) {
+            f.contentWindow?.postMessage({ type: 'slide:leave', index: i }, '*');
+          }
+        } catch (_) {}
       });
 
       const pct = ((current + 1) / SLIDES.length) * 100;
@@ -586,11 +624,17 @@
     }
 
     window.addEventListener('keydown', onKeyDown);
-    frames.forEach((iframe) => {
+    frames.forEach((iframe, idx) => {
       iframe.addEventListener('load', () => {
         try {
+          if (SUPPORTS_ZOOM) {
+            applyFrameZoom(iframe, currentScale);
+          }
           iframe.contentWindow.addEventListener('keydown', onKeyDown);
           iframe.contentWindow.addEventListener('mousemove', showControls, { passive: true });
+          if (idx === current) {
+            iframe.contentWindow.postMessage({ type: 'slide:enter', index: idx }, '*');
+          }
         } catch (_) {}
       });
     });

@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="vi"><head>
+﻿<!DOCTYPE html><html lang="vi"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=1920, initial-scale=1.0">
   <title>Owlly · ScholarHub AI — Giải pháp AI</title>
@@ -32,21 +32,21 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 60px 96px 48px 96px;
+      padding: 48px 88px 34px 88px;
       overflow: hidden;
     }
 
-    /* Subtle ambient glows */
+    /* Ambient Glows */
     .bg-glow-top {
       position: absolute;
-      top: -220px;
-      left: 35%;
+      top: -200px;
+      left: 30%;
       width: 960px;
       height: 620px;
       border-radius: 50%;
       background: radial-gradient(
         circle at 50% 50%,
-        rgba(37, 99, 235, 0.08) 0%,
+        rgba(37, 99, 235, 0.1) 0%,
         rgba(239, 244, 255, 0.04) 55%,
         rgba(248, 249, 255, 0) 75%
       );
@@ -56,15 +56,15 @@
 
     .bg-glow-right {
       position: absolute;
-      bottom: -180px;
+      bottom: -200px;
       right: -120px;
-      width: 720px;
-      height: 720px;
+      width: 780px;
+      height: 780px;
       border-radius: 50%;
       background: radial-gradient(
         circle at 50% 50%,
-        rgba(16, 185, 129, 0.045) 0%,
-        rgba(245, 158, 11, 0.03) 42%,
+        rgba(16, 185, 129, 0.07) 0%,
+        rgba(37, 99, 235, 0.03) 45%,
         rgba(248, 249, 255, 0) 72%
       );
       pointer-events: none;
@@ -76,227 +76,450 @@
       position: relative;
       z-index: 2;
       display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 24px;
+    }
+
+    .header-left {
+      display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 36px;
+      gap: 8px;
     }
 
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 16px;
+      font-size: 18px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: #2563EB;
     }
 
-    .eyebrow-line {
-      width: 28px;
-      height: 2.5px;
-      border-radius: 9999px;
-      background-color: #2563EB;
-    }
-
     .main-title {
-      font-size: 52px;
+      font-size: 43px;
       font-weight: 800;
-      line-height: 1.14;
+      line-height: 1.15;
       letter-spacing: -0.028em;
       color: #0F172A;
     }
 
-    .subtitle {
-      font-size: 22px;
-      font-weight: 500;
-      line-height: 1.4;
-      color: #434655;
-      margin-top: 2px;
+    .title-blue {
+      color: #2563EB;
     }
 
-    /* 4-Column Feature Grid */
-    .cards-grid {
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #ECFDF5;
+      border: 1.5px solid #A7F3D0;
+      color: #047857;
+      font-size: 17px;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pill .material-symbols-outlined {
+      font-size: 22px;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* Main Connected Loop Stage */
+    .loop-stage {
       position: relative;
       z-index: 2;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px;
       flex: 1;
-      margin-bottom: 32px;
+      min-height: 0;
+      background-color: #FFFFFF;
+      background-image: radial-gradient(#DCE3F2 1.2px, transparent 1.2px);
+      background-size: 24px 24px;
+      border: 1.5px solid #E2E8F5;
+      border-radius: 24px;
+      padding: 32px 36px;
+      margin-bottom: 20px;
+      box-shadow: 0 14px 36px -12px rgba(15, 23, 42, 0.07);
+      display: grid;
+      grid-template-columns: 370px 150px 1fr 90px 400px;
+      align-items: center;
+      gap: 0;
     }
 
-    .feature-card {
-      background-color: #FFFFFF;
-      border: 1px solid #E6E9F4;
-      border-radius: 16px;
-      padding: 28px 28px 32px 28px;
+    /* Left Column: Verified Input */
+    .input-card {
+      background: #FFFFFF;
+      border: 2px solid #A7F3D0;
+      border-radius: 20px;
+      padding: 28px 26px;
       display: flex;
       flex-direction: column;
-      box-shadow:
-        0 10px 30px -10px rgba(15, 23, 42, 0.05),
-        0 2px 8px -2px rgba(15, 23, 42, 0.02);
-      position: relative;
-      overflow: hidden;
+      gap: 18px;
+      box-shadow: 0 10px 26px -10px rgba(16, 185, 129, 0.14);
     }
 
-    /* Core feature subtle highlight on Column 2 */
-    .feature-card.core-highlight {
-      border: 1.5px solid #93C5FD;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFF 100%);
-      box-shadow:
-        0 20px 44px -12px rgba(37, 99, 235, 0.14),
-        0 4px 14px -4px rgba(37, 99, 235, 0.08);
+    .col-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      width: fit-content;
     }
 
-    .feature-card.core-highlight::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 5px;
-      background: linear-gradient(90deg, #2563EB 0%, #60A5FA 100%);
-    }
+    .tag-emerald { background: #ECFDF5; color: #047857; }
+    .tag-blue    { background: #EFF6FF; color: #1D4ED8; }
+    .tag-amber   { background: #FEF3C7; color: #B45309; }
 
-    .card-top-row {
+    .card-head {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 18px;
+      gap: 14px;
     }
 
-    .num-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      font-variant-numeric: tabular-nums;
-      padding: 6px 14px;
-      border-radius: 9999px;
-    }
-
-    .badge-emerald {
-      background-color: #ECFDF5;
-      color: #059669;
-      border: 1px solid rgba(16, 185, 129, 0.22);
-    }
-
-    .badge-blue {
-      background-color: #EFF4FF;
-      color: #2563EB;
-      border: 1px solid rgba(37, 99, 235, 0.22);
-    }
-
-    .badge-amber {
-      background-color: #FEF3C7;
-      color: #B45309;
-      border: 1px solid rgba(245, 158, 11, 0.28);
-    }
-
-    .badge-indigo {
-      background-color: #EEF2FF;
-      color: #4338CA;
-      border: 1px solid rgba(67, 56, 202, 0.2);
-    }
-
-    .core-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #2563EB;
-      background-color: #EFF4FF;
-      padding: 5px 11px;
-      border-radius: 9999px;
-    }
-
-    .core-pill .material-symbols-outlined {
-      font-size: 15px;
-      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
-    }
-
-    /* Mascot Illustration Slot */
-    .mascot-stage {
-      width: 100%;
-      height: 250px;
+    .icon-box {
+      width: 54px;
+      height: 54px;
       border-radius: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 26px;
+      flex-shrink: 0;
+    }
+
+    .icon-box .material-symbols-outlined {
+      font-size: 28px;
+      font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 28;
+    }
+
+    .ib-emerald { background: #10B981; color: #FFFFFF; }
+    .ib-blue    { background: #2563EB; color: #FFFFFF; }
+    .ib-navy    { background: #19335E; color: #FFFFFF; }
+
+    .card-h {
+      font-size: 27px;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.2;
+    }
+
+    .chip-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .source-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 13px;
+      padding: 15px 16px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1E293B;
+    }
+
+    .source-chip .material-symbols-outlined {
+      font-size: 21px;
+      color: #059669;
+    }
+
+    /* Arrows between columns */
+    .arrow-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      position: relative;
+      padding: 0 6px;
+    }
+
+    .arrow-line-wrap {
+      width: 100%;
+      display: flex;
+      align-items: center;
+    }
+
+    .arrow-bar {
+      flex: 1;
+      height: 4.5px;
+      border-radius: 99px;
+    }
+
+    .bar-emerald { background: linear-gradient(90deg, #10B981 0%, #2563EB 100%); }
+    .bar-blue    { background: #2563EB; }
+
+    .arrow-tip {
+      width: 0;
+      height: 0;
+      border-top: 9px solid transparent;
+      border-bottom: 9px solid transparent;
+      border-left: 14px solid #2563EB;
+      flex-shrink: 0;
+    }
+
+    .gate-pill {
+      background: #059669;
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 800;
+      padding: 8px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px -4px rgba(5, 150, 105, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .gate-sub {
+      font-size: 15px;
+      font-weight: 700;
+      color: #047857;
+      text-align: center;
+      line-height: 1.28;
+    }
+
+    /* Center Core Hero: OWLLY AI */
+    .core-hub {
+      background: linear-gradient(160deg, #1E40AF 0%, #2563EB 58%, #1D4ED8 100%);
+      border-radius: 24px;
+      padding: 32px 32px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      box-shadow:
+        0 22px 48px -12px rgba(37, 99, 235, 0.38),
+        0 0 0 5px rgba(37, 99, 235, 0.12);
       position: relative;
       overflow: hidden;
     }
 
-    .stage-emerald {
-      background: radial-gradient(circle at 50% 50%, #FFFFFF 45%, #ECFDF5 100%);
-      border: 1px solid rgba(16, 185, 129, 0.14);
+    .core-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
     }
 
-    .stage-blue {
-      background: radial-gradient(circle at 50% 50%, #FFFFFF 45%, #EFF4FF 100%);
-      border: 1px solid rgba(37, 99, 235, 0.16);
-    }
-
-    .stage-amber {
-      background: radial-gradient(circle at 50% 50%, #FFFFFF 45%, #FFFBEB 100%);
-      border: 1px solid rgba(245, 158, 11, 0.16);
-    }
-
-    .stage-indigo {
-      background: radial-gradient(circle at 50% 50%, #FFFFFF 45%, #EEF2FF 100%);
-      border: 1px solid rgba(67, 56, 202, 0.14);
-    }
-
-    .mascot-circle-bg {
-      width: 214px;
-      height: 214px;
-      border-radius: 50%;
-      background-color: #FFFFFF;
+    .core-mascot {
+      width: 96px;
+      height: 96px;
+      border-radius: 20px;
+      background: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 8px 24px -8px rgba(15, 23, 42, 0.06);
-      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.25);
+      padding: 6px;
     }
 
-    .mascot-img {
-      width: 196px;
-      height: 196px;
+    .core-mascot img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
-      display: block;
     }
 
-    .card-title {
-      font-size: 25px;
+    .core-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .core-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #FEF08A;
+      font-size: 13.5px;
       font-weight: 800;
-      line-height: 1.28;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .core-title {
+      font-size: 35px;
+      font-weight: 800;
       letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #FFFFFF;
+    }
+
+    .core-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .pillar-box {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 16px;
+      padding: 22px 24px;
       color: #0F172A;
-      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.18);
     }
 
-    .card-body {
-      font-size: 19px;
-      font-weight: 500;
-      line-height: 1.56;
-      color: #434655;
+    .pillar-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22.5px;
+      font-weight: 800;
+      color: #0F172A;
     }
 
-    /* Minimal Footer */
+    .check-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #10B981;
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .pillar-points {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-left: 36px;
+    }
+
+    .pillar-pt {
+      font-size: 20px;
+      font-weight: 600;
+      color: #334155;
+      line-height: 1.34;
+    }
+
+    .pillar-pt strong {
+      color: #1D4ED8;
+      font-weight: 800;
+    }
+
+    /* Right Column: 2 Connected Outputs */
+    .outputs-col {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .output-card {
+      background: #FFFFFF;
+      border: 2px solid #BFDBFE;
+      border-radius: 20px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: 0 10px 26px -10px rgba(37, 99, 235, 0.12);
+    }
+
+    .output-card.faculty {
+      border-color: #CBD5E1;
+      background: #F8FAFC;
+    }
+
+    .output-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .out-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #1E293B;
+      line-height: 1.28;
+    }
+
+    .out-item .material-symbols-outlined {
+      font-size: 20px;
+      color: #2563EB;
+      font-variation-settings: 'FILL' 1, 'wght' 600, 'GRAD' 0, 'opsz' 20;
+      flex-shrink: 0;
+    }
+
+    .output-card.faculty .out-item .material-symbols-outlined {
+      color: #059669;
+    }
+
+    /* Bottom Proof Strip */
+    .proof-bar {
+      position: relative;
+      z-index: 2;
+      background: #19335E;
+      border-radius: 16px;
+      padding: 20px 36px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 34px -10px rgba(25, 51, 94, 0.28);
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #FFFFFF;
+      font-size: 22.5px;
+      font-weight: 700;
+    }
+
+    .proof-item:not(:last-child) {
+      border-right: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .proof-badge {
+      background: #F59E0B;
+      color: #0F172A;
+      font-size: 16px;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .proof-badge.green {
+      background: #10B981;
+      color: #FFFFFF;
+    }
+
+    /* Footer */
     .footer-bar {
       position: relative;
       z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 18px;
+      padding-top: 14px;
       border-top: 1px solid #E6E9F4;
     }
 
@@ -304,7 +527,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 600;
       color: #434655;
     }
@@ -330,23 +553,13 @@
     }
 
     .footer-page {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       color: #64748B;
       letter-spacing: 0.04em;
     }
   </style>
-<style id="font-size-upgrade">
-    .eyebrow { font-size: 18px !important; }
-    .main-title { font-size: 56px !important; }
-    .subtitle { font-size: 25px !important; }
-    .num-badge { font-size: 17px !important; }
-    .core-pill { font-size: 14px !important; }
-    .card-title { font-size: 30px !important; line-height: 1.24 !important; }
-    .card-body { font-size: 24px !important; line-height: 1.52 !important; }
-    .footer-brand, .footer-page { font-size: 19px !important; }
-      </style>
 </head>
 <body>
   <main class="slide">
@@ -355,82 +568,156 @@
 
     <!-- Header -->
     <header class="header-block">
-      <div class="eyebrow">
-        <span>03 · SOLUTION</span>
+      <div class="header-left">
+        <div class="eyebrow">03 · SOLUTION</div>
+        <h1 class="main-title">
+          Owlly đưa AI về đúng dưới <span class="title-blue">quyền kiểm soát của tổ chức đào tạo</span>
+        </h1>
       </div>
-      <h1 class="main-title">Hệ sinh thái học tập học thuật tích hợp AI</h1>
-      <p class="subtitle">Owlly xây dựng 4 giải pháp cốt lõi đồng bộ cho môi trường đại học</p>
+      <div class="status-pill">
+        <span class="material-symbols-outlined">verified</span>
+        <span>Khép kín vòng lặp học tập</span>
+      </div>
     </header>
 
-    <!-- 4 Equal Vertical Feature Cards -->
-    <section class="cards-grid">
-      <!-- Column 1 -->
-      <article class="feature-card">
-        <div class="card-top-row">
-          <span class="num-badge badge-emerald">01</span>
+    <!-- Main Connected Loop Diagram -->
+    <section class="loop-stage" aria-label="Sơ đồ giải pháp Owlly nối lại vòng lặp học tập">
+      <!-- LEFT: Verified School Knowledge -->
+      <div class="input-card">
+        <span class="col-tag tag-emerald">Đầu vào kiểm duyệt</span>
+        <div class="card-head">
+          <div class="icon-box ib-emerald">
+            <span class="material-symbols-outlined">library_books</span>
+          </div>
+          <h2 class="card-h">Kho học liệu<br>đào tạo</h2>
         </div>
-        <div class="mascot-stage stage-emerald">
-          <div class="mascot-circle-bg">
-            <img src="../images/owl-stamp.png" alt="Owlly Smart Knowledge Hub" class="mascot-img">
+        <div class="chip-stack">
+          <div class="source-chip">
+            <span class="material-symbols-outlined">picture_as_pdf</span>
+            <span>PDF công thức &amp; Slide</span>
+          </div>
+          <div class="source-chip">
+            <span class="material-symbols-outlined">smart_display</span>
+            <span>Video &amp; YouTube bài giảng</span>
+          </div>
+          <div class="source-chip">
+            <span class="material-symbols-outlined">lock</span>
+            <span>Kho đề thi hạn chế</span>
           </div>
         </div>
-        <h2 class="card-title">Kho học liệu thông minh</h2>
-        <p class="card-body">
-          Số hóa học liệu đa định dạng, tự động bóc tách nội dung và kiểm duyệt HITL trước khi đưa vào kho tri thức AI.
-        </p>
-      </article>
+      </div>
 
-      <!-- Column 2 (Core Feature Highlight) -->
-      <article class="feature-card core-highlight">
-        <div class="card-top-row">
-          <span class="num-badge badge-blue">02</span>
-          <span class="core-pill">
-            <span class="material-symbols-outlined">star</span>
-            <span>Trọng tâm</span>
-          </span>
+      <!-- ARROW 1: HITL Gate -->
+      <div class="arrow-col">
+        <span class="gate-pill">✓ Duyệt HITL</span>
+        <div class="arrow-line-wrap">
+          <span class="arrow-bar bar-emerald"></span>
+          <span class="arrow-tip"></span>
         </div>
-        <div class="mascot-stage stage-blue">
-          <div class="mascot-circle-bg">
-            <img src="../images/owl-chat-tutor.png" alt="Owlly AI Trợ giảng học thuật" class="mascot-img">
-          </div>
-        </div>
-        <h2 class="card-title">Owlly AI – Trợ giảng học thuật</h2>
-        <p class="card-body">
-          Hỏi đáp dựa trên RAG, trích dẫn chính xác số trang hoặc mốc thời gian video; sử dụng Socratic Mode để gợi mở thay vì giải hộ bài tập.
-        </p>
-      </article>
+        <span class="gate-sub">Chuẩn hóa &amp; duyệt<br>trước khi AI học</span>
+      </div>
 
-      <!-- Column 3 -->
-      <article class="feature-card">
-        <div class="card-top-row">
-          <span class="num-badge badge-amber">03</span>
-        </div>
-        <div class="mascot-stage stage-amber">
-          <div class="mascot-circle-bg">
-            <img src="../images/owl-headphones.png" alt="Owlly Active Learning" class="mascot-img">
+      <!-- CENTER: CORE OWLLY AI ENGINE -->
+      <div class="core-hub">
+        <div class="core-top">
+          <div class="core-mascot">
+            <img src="../images/owl-chat-tutor.png" alt="Owlly AI Trợ giảng học thuật">
+          </div>
+          <div class="core-title-wrap">
+            <span class="core-kicker">★ Lõi khác biệt của Owlly</span>
+            <h2 class="core-title">Owlly AI · Trợ giảng học thuật</h2>
           </div>
         </div>
-        <h2 class="card-title">Học tập chủ động</h2>
-        <p class="card-body">
-          Tự động tạo Ghi chú ôn tập, Điểm kiểm tra video và Bài trắc nghiệm ngắn giúp học viên chủ động học và đánh giá kiến thức.
-        </p>
-      </article>
 
-      <!-- Column 4 -->
-      <article class="feature-card">
-        <div class="card-top-row">
-          <span class="num-badge badge-indigo">04</span>
-        </div>
-        <div class="mascot-stage stage-indigo">
-          <div class="mascot-circle-bg">
-            <img src="../images/owl-hero.png" alt="Owlly Community Hub" class="mascot-img">
+        <div class="core-pillars">
+          <div class="pillar-box">
+            <div class="pillar-head">
+              <span class="check-dot">✓</span>
+              <span>Kiểm soát AI đang dạy GÌ</span>
+            </div>
+            <div class="pillar-points">
+              <div class="pillar-pt"><strong>Trích dẫn chuẩn</strong> — trỏ thẳng trang PDF &amp; giây video</div>
+              <div class="pillar-pt"><strong>Strict Abstain</strong> — thiếu nguồn thì tự từ chối, không bịa</div>
+            </div>
+          </div>
+
+          <div class="pillar-box">
+            <div class="pillar-head">
+              <span class="check-dot">✓</span>
+              <span>Kiểm soát AI dạy NHƯ THẾ NÀO</span>
+            </div>
+            <div class="pillar-points">
+              <div class="pillar-pt"><strong>Socratic Mode</strong> — gợi mở từng bước, chặn giải hộ đề thi</div>
+              <div class="pillar-pt"><strong>Chủ động</strong> — Video Checkpoint &amp; Mini-Quiz tự luyện</div>
+            </div>
           </div>
         </div>
-        <h2 class="card-title">Cộng đồng học tập</h2>
-        <p class="card-body">
-          Chia sẻ tài liệu, kinh nghiệm học tập, hướng dẫn gợi mở và xây dựng lộ trình ôn thi cộng đồng.
-        </p>
-      </article>
+      </div>
+
+      <!-- ARROW 2: Out to Users -->
+      <div class="arrow-col">
+        <div class="arrow-line-wrap">
+          <span class="arrow-bar bar-blue"></span>
+          <span class="arrow-tip"></span>
+        </div>
+      </div>
+
+      <!-- RIGHT: 2 Connected Outputs -->
+      <div class="outputs-col">
+        <div class="output-card">
+          <div class="card-head">
+            <div class="icon-box ib-blue">
+              <span class="material-symbols-outlined">school</span>
+            </div>
+            <h2 class="card-h">Học viên</h2>
+          </div>
+          <div class="output-list">
+            <div class="out-item">
+              <span class="material-symbols-outlined">check_circle</span>
+              <span>Tra cứu &amp; hỏi đáp đúng giáo trình</span>
+            </div>
+            <div class="out-item">
+              <span class="material-symbols-outlined">check_circle</span>
+              <span>Ghi chú ôn tập &amp; Cộng đồng lộ trình thi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="output-card faculty">
+          <div class="card-head">
+            <div class="icon-box ib-navy">
+              <span class="material-symbols-outlined">co_present</span>
+            </div>
+            <h2 class="card-h">Tổ chức đào tạo</h2>
+          </div>
+          <div class="output-list">
+            <div class="out-item">
+              <span class="material-symbols-outlined">check_circle</span>
+              <span>Thấy rõ phần kiến thức lớp đang yếu</span>
+            </div>
+            <div class="out-item">
+              <span class="material-symbols-outlined">check_circle</span>
+              <span>Quản lý phiên bản &amp; bổ sung học liệu thiếu</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom 3-Pillar Proof Bar -->
+    <section class="proof-bar" aria-label="3 giá trị cốt lõi">
+      <div class="proof-item">
+        <span class="proof-badge green">100%</span>
+        <span>Bám học liệu đã duyệt HITL</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-badge">0%</span>
+        <span>Giải hộ bài tập &amp; đề thi hạn chế</span>
+      </div>
+      <div class="proof-item">
+        <span class="proof-badge green">Real-time</span>
+        <span>Thống kê Mini-Quiz &amp; chủ đề lớp yếu</span>
+      </div>
     </section>
 
     <!-- Minimal Footer -->
@@ -441,9 +728,7 @@
         </div>
         <span>Owlly · ScholarHub AI</span>
       </div>
-      <div class="footer-page">03 / 11</div>
+      <div class="footer-page">03 / 10</div>
     </footer>
   </main>
-
-
 </body></html>
